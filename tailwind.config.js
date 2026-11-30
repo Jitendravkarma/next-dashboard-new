@@ -6,12 +6,11 @@ const plugin = require("tailwindcss/plugin");
 module.exports = {
   darkMode: "class",
   content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/**/*.{js,ts,jsx,tsx,mdx}",
-    "./shared/**/*.{js,ts,jsx,tsx,mdx}",
-    './app/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './node_modules/preline/preline.js',
+    "./app/**/*.{js,jsx,mdx}",
+    "./components/**/*.{js,jsx,mdx}",
+    "./shared/**/*.{js,jsx,mdx}",
+    "./src/**/*.{js,jsx,mdx}",
+    "./node_modules/preline/preline.js",
   ],
   theme: {
     screens: {
