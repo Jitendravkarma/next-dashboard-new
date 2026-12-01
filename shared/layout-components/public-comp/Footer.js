@@ -248,9 +248,9 @@ export default function Footer() {
           {/* BOTTOM BAR */}
           <div className="border-t border-gray-200 py-6">
 
-            <div className="text-center">
+            <div className="text-center flex justify-between text-xs">
 
-              <p className="text-xs text-gray-500 text-center">
+              <p className="text-gray-500">
                 © {new Date().getFullYear()}{" "}
 
                 <Link
@@ -264,6 +264,16 @@ export default function Footer() {
 
                 {" "}All Rights Reserved.
               </p>
+
+              <div className="flex items-center gap-2">
+                <div>
+                  <span><b>GST No:</b> 23BRIPG2840N1ZQ</span>
+                </div>
+                |
+                <div>
+                  <span><b>D-U-N-S No:</b> 767598718</span>
+                </div>
+              </div>
 
             </div>
 
