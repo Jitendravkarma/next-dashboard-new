@@ -122,7 +122,7 @@ const TradeIndiaScraper = () => {
             </div>
           </div>
           <Link
-            href="/signup"
+            href="/signup/"
             className="text-xs lg:text-base font-medium bg-blue-500 hover:bg-blue-400 text-white rounded-md py-4 lg:px-24 px-12 mb-3"
           >
             Try For Free

@@ -83,16 +83,16 @@ const Modalsearch = () => {
   };
 
   const ModalData = [
-    { id: 1, class: "Team", icon: "user-line", path: "/pages/team" },
-    { id: 2, class: "Forms", icon: "file-text-line", path: "/forms/form-inputs" },
-    { id: 3, class: "Maps", icon: "map-pin-line", path: "/maps/leaflet-maps/" },
-    { id: 4, class: "Widgets", icon: "server-line", path: "/widgets" },
+    { id: 1, class: "Team", icon: "user-line", path: "" },
+    { id: 2, class: "Forms", icon: "file-text-line", path: "" },
+    { id: 3, class: "Maps", icon: "map-pin-line", path: "" },
+    { id: 4, class: "Widgets", icon: "server-line", path: "" },
   ];
 
   const Alertdata = [
-    { id: 1, class: "Notifications", path: "/advance-ui/notifications/" },
-    { id: 2, class: "Alerts", path: "/components/alerts/" },
-    { id: 3, class: "Tables", path: "/basic-ui/tables/basic-tables" },
+    { id: 1, class: "Notifications", path: "" },
+    { id: 2, class: "Alerts", path: "" },
+    { id: 3, class: "Tables", path: "" },
   ];
   const [allData, setAllData] = useState(ModalData);
 

@@ -16,7 +16,7 @@ export default function Header() {
     // { title: "User Manual", url: "/user-manual" },
     // { title: "Contact", url: "/contact" },
     { title: "sign in", url: "/signin" },
-    { title: isAuthenticated ? "Download Now" : "Start a Free Trial", url: isAuthenticated ? "/downloads" : "/signup" }
+    { title: isAuthenticated ? "Download Now" : "Start a Free Trial", url: isAuthenticated ? "/downloads" : "/signup/" }
   ];
   const crmMainMenus = [
     {

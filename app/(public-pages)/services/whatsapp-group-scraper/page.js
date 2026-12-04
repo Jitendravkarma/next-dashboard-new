@@ -19,7 +19,7 @@ const HeaderProp = {
   description:
     "Our WhatsApp Group Lead Generation Tool helps you discover WhatsApp group invite links and collect available group-related information based on your search keywords. Find relevant groups for networking, communities, business discussions, marketing research, and professional connections. Organize discovered group links and associated publicly available information to simplify group discovery and research. Phone numbers and member details are only available when legitimately accessible and permitted; group membership alone does not make members' phone numbers public or authorize bulk extraction.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/whatsapp_group_scraper.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 }
@@ -47,7 +47,7 @@ const videoSection = {
   heading: "<span className='text-blue-500'>Watch a</span> Demo",
   videoUrl: "FzhB9wRwZlA?si=BHbQJ6if3r1aMsOM",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 const HowItWorks = {
@@ -59,7 +59,7 @@ const HowItWorks = {
       description: "Start by entering a keyword related to the groups you want to discover. For example, search for 'business networking WhatsApp groups,' 'digital marketing groups,' or 'job updates WhatsApp groups.' Your search terms help identify relevant group invitation links published on accessible websites and other supported sources.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/1384/1384055.png",
       sectionHeading: "Search WhatsApp Groups",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Group Discovery",
       presubtitle: "Keyword-Based Search",
@@ -70,7 +70,7 @@ const HowItWorks = {
       description: "Once you enter your search criteria, discover relevant WhatsApp group invitation links from supported sources. Organize the links according to your selected keywords or group categories, making it easier to find communities related to your interests, industry, business, or professional network.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/1384/1384055.png",
       sectionHeading: "Extract Group Links",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Link Extraction",
       presubtitle: "Group Invite Discovery",
@@ -81,7 +81,7 @@ const HowItWorks = {
       description: "After discovering group links, collect available information such as group names, descriptions, categories, and source URLs where supported. Phone numbers explicitly published in accessible sources may also be recorded when appropriate. WhatsApp does not make every group member's phone number publicly available for unrestricted bulk extraction, so private member details are not assumed to be accessible.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/1384/1384055.png",
       sectionHeading: "Collect Group Information",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Group Data",
       presubtitle: "Available Information",
@@ -92,7 +92,7 @@ const HowItWorks = {
       description: "Review the collected group invitation links and available group information in an organized format. Check the discovered links, group categories, search keywords, and source details to identify relevant communities, remove duplicate links, and manage your group discovery results efficiently.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/1384/1384055.png",
       sectionHeading: "Review Group Results",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Data Management",
       presubtitle: "Organized Results",
@@ -103,7 +103,7 @@ const HowItWorks = {
       description: "Once you have reviewed your results, export the collected group links and available information in a supported format, such as CSV or Excel, if available. Use the exported data to organize communities, support research, discover relevant networking groups, and manage group resources. Ensure that any personal information is collected and used with appropriate authorization and in accordance with applicable privacy requirements.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/1384/1384055.png",
       sectionHeading: "Download or Export Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Data Export",
       presubtitle: "Group Link Management",
@@ -214,7 +214,7 @@ const WhatsAppGroup = () => {
             </div>
           </div>
           <Link
-            href="/signup"
+            href="/signup/"
             className="text-xs lg:text-base font-medium bg-blue-500 hover:bg-blue-400 text-white rounded-md py-4 lg:px-24 px-12 mb-3"
           >
             Try For Free

@@ -676,7 +676,7 @@ const Sidebar = ({ local_varaiable, ThemeChanger }) => {
                 </Fragment>
               ))}
               <li className="sm:hidden inline-block">
-                <Link href={"/signup"} className={`side-menu__item`}>
+                <Link href={"/signup/"} className={`side-menu__item`}>
                     <span className="uppercase rounded-sm p-2 md:py-1 text-xs border border-blue-100 bg-green-500 hover:bg-green-600 animate-pulse">
                       Free Trial
                     </span>

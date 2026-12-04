@@ -19,7 +19,7 @@ Ecommerce Lead Generation Tool
 description:
 "Our Ecommerce Lead Generation Tool helps you extract valuable product and seller information from multiple ecommerce platforms, including Amazon, Flipkart, Meesho, and more. Collect available product names, prices, descriptions, ratings, reviews, product URLs, seller details, and other platform-supported information. Automate ecommerce data collection for product research, competitor analysis, price monitoring, and market insights. Organize and export extracted data to simplify your workflow and support data-driven business decisions.",
 buttonText: "Try For Free",
-buttonLink: "/signup",
+buttonLink: "/signup/",
 leftImg: "/assets/img/slider-images/ecommerce_scraper.png",
 rightImg: "/assets/img/slider-images/gscreen2.png",
 }
@@ -50,7 +50,7 @@ const videoSection = {
 heading: "<span className='text-blue-500'>Watch the</span> Demo",
 videoUrl: "FzhB9wRwZlA?si=BHbQJ6if3r1aMsOM",
 buttonText: "Get Started",
-buttonLink: "/signup",
+buttonLink: "/signup/",
 };
 
 const HowItWorks = {
@@ -62,7 +62,7 @@ paragraph: "Start by selecting your preferred ecommerce platform, such as Amazon
 description: "Start by selecting your preferred ecommerce platform, such as Amazon, Flipkart, Meesho, or another supported source. Choose the products or categories you want to explore and prepare your search criteria to find relevant product listings.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Select Ecommerce Source",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Ecommerce Research",
 presubtitle: "Product Data Extraction",
@@ -73,7 +73,7 @@ paragraph: "Enter the product name, brand, category, or other relevant search ke
 description: "Enter the product name, brand, category, or other relevant search keywords to find matching listings. Use specific search terms to narrow down the results and discover products relevant to your research, competitor analysis, or pricing strategy.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Search Products",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Product Discovery",
 presubtitle: "Keyword-Based Search",
@@ -84,7 +84,7 @@ paragraph: "Once you have selected the source and entered your search criteria, 
 description: "Once you have selected the source and entered your search criteria, start the extraction process. Our Ecommerce Lead Generation Tool collects available product information from supported listings, which may include product names, prices, descriptions, ratings, reviews, and seller details, depending on the platform.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Extract Product Data",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Automated Extraction",
 presubtitle: "Product Information",
@@ -95,7 +95,7 @@ paragraph: "After extraction, review the collected product listings in an organi
 description: "After extraction, review the collected product listings in an organized format. Examine available prices, product descriptions, ratings, review counts, URLs, and other extracted fields to compare products, analyze competitors, and identify useful market opportunities.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Review Product Results",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Product Analysis",
 presubtitle: "Organized Results",
@@ -106,7 +106,7 @@ paragraph: "Once you have reviewed your results, export the collected product da
 description: "Once you have reviewed your results, export the collected product data in the supported format, such as CSV or Excel, if available. Use your exported data for product research, price comparisons, competitor monitoring, catalog analysis, reporting, and other ecommerce business activities.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Export Ecommerce Data",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Data Export",
 presubtitle: "Business Insights",
@@ -217,7 +217,7 @@ const EcommerceScraper = () => {
             </div>
           </div>
           <Link
-            href="/signup"
+            href="/signup/"
             className="text-xs lg:text-base font-medium bg-blue-500 hover:bg-blue-400 text-white rounded-md py-4 lg:px-24 px-12 mb-3"
           >
             Try For Free

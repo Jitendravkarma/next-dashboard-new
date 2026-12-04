@@ -68,7 +68,7 @@ export default function Footer() {
       icon: "ri-links-line",
       links: [
         { title: "Sign In", url: "/signin" },
-        { title: "Create Account", url: "/signup" },
+        { title: "Create Account", url: "/signup/" },
         { title: "About Us", url: "/about" },
         { title: "User Manual", url: "/user-manual" },
         { title: "FAQ", url: "/faq" },

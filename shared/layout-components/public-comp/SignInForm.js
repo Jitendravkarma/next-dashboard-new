@@ -163,7 +163,7 @@ const SignInForm = () => {
 
             <p className="text-sm text-center text-gray-600 dark:text-white/70">
                 {`Don't`} have an account yet?
-                <Link className="text-primary decoration-2 hover:underline font-medium" href={"/signup"}> Sign up here</Link>
+                <Link className="text-primary decoration-2 hover:underline font-medium" href={"/signup/"}> Sign up here</Link>
             </p>
         </form>
         {/* {

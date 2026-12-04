@@ -441,7 +441,7 @@ export const priceplanmonth = [
     rupees: "₹0", // Pricing
     original_price: "",
     month: "/year", // Billing period
-    payLink: "/signup",
+    payLink: "/signup/",
     buttontext: "Get Started", // Button text
     paragraph: "Access core features for free at no cost", // Paragraph for features
     content: [

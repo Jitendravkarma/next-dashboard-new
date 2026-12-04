@@ -12,7 +12,7 @@ const PrimaryButton = () => {
         Buy Now
       </Link>
       {/* Learn More Button */}
-      <Link href={ isAuthenticated ? "/downloads" : "/signup"} className="lg:text-base text-xs font-medium bg-transparent border bg-white hover:bg-slate-200 hover:text-black text-black rounded-md py-2 px-4">
+      <Link href={ isAuthenticated ? "/downloads" : "/signup/"} className="lg:text-base text-xs font-medium bg-transparent border bg-white hover:bg-slate-200 hover:text-black text-black rounded-md py-2 px-4">
         Start a Free Trial
       </Link>
     </div>

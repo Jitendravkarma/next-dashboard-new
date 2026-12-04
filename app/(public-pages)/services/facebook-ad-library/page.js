@@ -19,7 +19,7 @@ Facebook Ad Library Lead Generation Tool
 description:
 "Our Facebook Ad Library Lead Generation Tool helps you collect valuable advertising information from Meta Ad Library. Discover advertisers and extract available data such as company names, ad titles, advertiser details, ad creatives, ad copy, landing page URLs, Facebook pages, Instagram profiles, social media links, and other available advertising information. Simplify competitor research, analyze advertising strategies, identify businesses running ads, and organize campaign insights for marketing research and lead generation. Company phone numbers, email addresses, and other contact details may require additional extraction from publicly available sources.",
 buttonText: "Try For Free",
-buttonLink: "/signup",
+buttonLink: "/signup/",
 leftImg: "/assets/img/slider-images/ad_library_scraper.png",
 rightImg: "/assets/img/slider-images/gscreen2.png",
 }
@@ -53,7 +53,7 @@ const videoSection = {
 heading: "<span className='text-blue-500'>Watch the</span> Demo",
 videoUrl: "FzhB9wRwZlA?si=BHbQJ6if3r1aMsOM",
 buttonText: "Get Started",
-buttonLink: "/signup",
+buttonLink: "/signup/",
 };
 
 const HowItWorks = {
@@ -65,7 +65,7 @@ paragraph: "Start by entering a relevant keyword, company name, brand name, or i
 description: "Start by entering a relevant keyword, company name, brand name, or industry to discover advertisements in Meta Ad Library. Use specific search terms to find relevant advertisers and explore ads related to your target market, competitors, or business niche.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Search Meta Advertisements",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Meta Ad Library",
 presubtitle: "Ad Discovery",
@@ -76,7 +76,7 @@ paragraph: "Search for advertisements associated with your selected keywords, co
 description: "Search for advertisements associated with your selected keywords, companies, or brands. Discover available advertiser information, Facebook pages, ad titles, and other details provided by Meta Ad Library to understand which businesses are promoting products or services in your target market.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Discover Advertisers",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Competitor Research",
 presubtitle: "Advertiser Discovery",
@@ -87,7 +87,7 @@ paragraph: "Initiate the extraction process to collect available advertisement a
 description: "Initiate the extraction process to collect available advertisement and advertiser information. Depending on the data exposed by Meta Ad Library and your supported extraction process, results may include company names, ad titles, ad copy, Facebook pages, Instagram profiles, creative links, landing page URLs, ad IDs, and other available fields. Additional company phone numbers and email addresses may require separate public-source enrichment.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Extract Ad Data",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Data Extraction",
 presubtitle: "Company & Ad Details",
@@ -98,7 +98,7 @@ paragraph: "Once the extraction is complete, review the collected advertisements
 description: "Once the extraction is complete, review the collected advertisements and advertiser information in an organized format. Examine ad titles, advertising copy, company names, social media profiles, landing page URLs, and other available fields to research competitors, compare promotional strategies, and identify potential business leads.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Review Ad Results",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Advertising Insights",
 presubtitle: "Competitor Analysis",
@@ -109,7 +109,7 @@ paragraph: "After reviewing your results, export the collected advertising data 
 description: "After reviewing your results, export the collected advertising data in a supported format, such as CSV or Excel, if available. Use the data for competitor analysis, campaign research, advertiser discovery, marketing reports, and lead generation. Keep in mind that contact details and social media links depend on their availability in the source data or additional enrichment.",
 imageSrc: "https://cdn-icons-png.flaticon.com/128/1162/1162499.png",
 sectionHeading: "Export Advertising Data",
-link: "/signup",
+link: "/signup/",
 buttonText: "Try Now",
 pretitle: "Data Export",
 presubtitle: "Marketing & Lead Research",
@@ -220,7 +220,7 @@ const FacebookAdLib = () => {
             </div>
           </div>
           <Link
-            href="/signup"
+            href="/signup/"
             className="text-xs lg:text-base font-medium bg-blue-500 hover:bg-blue-400 text-white rounded-md py-4 lg:px-24 px-12 mb-3"
           >
             Try For Free

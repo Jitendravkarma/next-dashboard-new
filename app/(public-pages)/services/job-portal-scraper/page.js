@@ -19,7 +19,7 @@ const HeaderProp = {
   description:
     "Our Job Portal Lead Generation Tool extracts valuable job listing and recruitment data from various job portals, including Naukri.com, Shine, PlacementIndia, and other supported platforms. Collect available information such as job titles, company names, job descriptions, salary details, job locations, experience requirements, recruiter names, company websites, and publicly available contact details. Automate job data collection for recruitment research, market analysis, hiring insights, and business intelligence. Simplify your workflow with organized job listing data for further analysis and reporting.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/job_portal_scraper.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 }
@@ -53,7 +53,7 @@ const videoSection = {
   heading: "<span className='text-blue-500'>Watch a</span> Demo",
   videoUrl: "FzhB9wRwZlA?si=BHbQJ6if3r1aMsOM",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 const HowItWorks = {
@@ -65,7 +65,7 @@ const HowItWorks = {
       description: "Start by entering a job title, company name, industry, skill, or other relevant search keyword. For example, search for 'Sales Manager jobs in Mumbai' or 'Software Developer vacancies in Bangalore.' Your search criteria help discover relevant job listings across supported portals such as Naukri.com, Shine, PlacementIndia, and other available sources.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/3850/3850285.png",
       sectionHeading: "Search Jobs by Keyword",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Job Search",
       presubtitle: "Recruitment Research",
@@ -76,7 +76,7 @@ const HowItWorks = {
       description: "Choose your preferred job portal or supported data source to find relevant vacancies. Explore listings from platforms such as Naukri.com, Shine, PlacementIndia, and more, depending on source availability. Refine your search by job role, location, company, experience level, or other supported filters to get more relevant results.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/3850/3850285.png",
       sectionHeading: "Choose Job Portal",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Multiple Sources",
       presubtitle: "Job Portal Selection",
@@ -87,7 +87,7 @@ const HowItWorks = {
       description: "Once you have selected your source and search criteria, start the extraction process. Our Job Portal Lead Generation Tool collects available information from supported job listings, which may include job titles, company names, descriptions, salaries, locations, experience requirements, recruiter details, and job URLs. The information collected depends on the selected portal and the data accessible from each listing.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/3850/3850285.png",
       sectionHeading: "Extract Job Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Automated Extraction",
       presubtitle: "Job & Company Information",
@@ -98,7 +98,7 @@ const HowItWorks = {
       description: "After extraction, review your collected job listings in an organized format. Analyze job titles, hiring companies, locations, salary information, experience requirements, and other available fields. Use the extracted information for recruitment research, hiring trend analysis, competitor research, and understanding opportunities across different industries.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/3850/3850285.png",
       sectionHeading: "Review Job Listings",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Data Analysis",
       presubtitle: "Hiring Insights",
@@ -109,7 +109,7 @@ const HowItWorks = {
       description: "Once you have reviewed the results, export the collected job data in a supported format, such as CSV or Excel, if available. Use the exported information for recruitment planning, job market analysis, salary research, company hiring analysis, reporting, and other business applications. Company contact information may require additional extraction from publicly available sources when it is not provided directly by the job portal.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/3850/3850285.png",
       sectionHeading: "Download or Export Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Data Export",
       presubtitle: "Recruitment Intelligence",
@@ -220,7 +220,7 @@ const JobPortal = () => {
             </div>
           </div>
           <Link
-            href="/signup"
+            href="/signup/"
             className="text-xs lg:text-base font-medium bg-blue-500 hover:bg-blue-400 text-white rounded-md py-4 lg:px-24 px-12 mb-3"
           >
             Try For Free

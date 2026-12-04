@@ -19,7 +19,7 @@ const HeaderProp = {
   description:
     "Our Real Estate Lead Generation Tool extracts valuable property listing and real estate data from multiple platforms, including 99acres, Beegru, Magicbricks, Makaan24, Square Yards, and other supported sources. Collect available property details such as property names, prices, property types, locations, sizes, configurations, descriptions, amenities, agent information, owner details, and publicly available contact information. Automate property data collection for real estate market research, property comparisons, lead generation, investment analysis, and business intelligence. Organize and export property data to streamline your research and support informed real estate decisions.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/real_estate_scraper.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 }
@@ -54,7 +54,7 @@ const videoSection = {
   heading: "<span className='text-blue-500'>Watch a</span> Demo",
   videoUrl: "FzhB9wRwZlA?si=BHbQJ6if3r1aMsOM",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 const HowItWorks = {
@@ -66,7 +66,7 @@ const HowItWorks = {
       description: "Start by entering a property-related keyword, location, property type, or listing category to discover relevant real estate listings. For example, search for '2 BHK flats in Pune,' 'commercial shops for rent in Delhi,' or 'residential plots in Indore.' Your search criteria help you find properties matching your requirements across supported sources such as 99acres, Beegru, Magicbricks, Makaan24, Square Yards, and other available platforms.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/602/602182.png",
       sectionHeading: "Search Properties by Keyword",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Property Search",
       presubtitle: "Real Estate Research",
@@ -77,7 +77,7 @@ const HowItWorks = {
       description: "Choose your preferred real estate platform or supported data source to discover property listings. Explore available data from 99acres, Beegru, Magicbricks, Makaan24, Square Yards, and more. Refine your search using location, property type, budget, BHK configuration, or listing purpose to find relevant properties for your research and business needs.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/602/602182.png",
       sectionHeading: "Choose Real Estate Source",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Multiple Sources",
       presubtitle: "Property Data Collection",
@@ -88,7 +88,7 @@ const HowItWorks = {
       description: "Once you have selected your data source and search criteria, start the extraction process. Our Real Estate Lead Generation Tool collects available property information, which may include property titles, prices, locations, sizes, configurations, descriptions, amenities, listing URLs, and owner or agent details. Publicly available phone numbers and email addresses may also be collected when accessible through the supported extraction process.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/602/602182.png",
       sectionHeading: "Extract Property Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Automated Extraction",
       presubtitle: "Property & Contact Details",
@@ -99,7 +99,7 @@ const HowItWorks = {
       description: "After extraction, review the collected property listings in an organized format. Compare property prices, locations, sizes, configurations, amenities, listing categories, and available owner or agent details. Analyze properties across multiple sources to support market research, property comparisons, investment analysis, sales prospecting, and real estate lead generation.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/602/602182.png",
       sectionHeading: "Review Property Results",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Property Analysis",
       presubtitle: "Market & Investment Insights",
@@ -110,7 +110,7 @@ const HowItWorks = {
       description: "Once you have reviewed your results, export the collected property data in a supported format, such as CSV or Excel, if available. Use the extracted information for property market analysis, price comparisons, investment research, real estate lead generation, sales planning, and reporting. Contact details and other listing fields depend on their availability from each source and the supported extraction process.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/602/602182.png",
       sectionHeading: "Download or Export Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Data Export",
       presubtitle: "Real Estate Intelligence",
@@ -221,7 +221,7 @@ const JobPortal = () => {
             </div>
           </div>
           <Link
-            href="/signup"
+            href="/signup/"
             className="text-xs lg:text-base font-medium bg-blue-500 hover:bg-blue-400 text-white rounded-md py-4 lg:px-24 px-12 mb-3"
           >
             Try For Free

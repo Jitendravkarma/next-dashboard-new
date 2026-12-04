@@ -148,7 +148,7 @@ export const forgetPhaseLast = async (userData) => {
 };
 export const signUp = async (userData) => {
   try {
-    const response = await api.post('/signup', userData);
+    const response = await api.post('/signup/', userData);
     return response.data.data; // Assuming the API returns the user data and a token
   } catch (error) {
     throw error;

@@ -19,7 +19,7 @@ const HeaderProp = {
   description:
     "Our Global Directory Lead Generation Tool extracts valuable business and directory information from multiple online platforms, including Nextdoor, Practo, Global Sources, Trustpilot, Hotfrog, and other supported sources. Collect available business names, company websites, phone numbers, email addresses, business categories, addresses, descriptions, ratings, reviews, and other publicly accessible details. Automate business data collection for lead generation, market research, supplier discovery, competitor analysis, and reputation monitoring. Organize and export collected information to streamline your research and support data-driven business decisions.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/global_directory_scraper.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 }
@@ -53,7 +53,7 @@ const videoSection = {
   heading: "<span className='text-blue-500'>Watch a</span> Demo",
   videoUrl: "FzhB9wRwZlA?si=BHbQJ6if3r1aMsOM",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 const HowItWorks = {
@@ -65,7 +65,7 @@ const HowItWorks = {
       description: "Start by entering a business name, industry, service, product, or location as your search keyword. For example, search for 'dentists in London,' 'industrial equipment suppliers,' or 'plumbers in New York.' Your search criteria help you discover relevant business listings across supported sources such as Nextdoor, Practo, Global Sources, Trustpilot, Hotfrog, and other available directories.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/13180/13180582.png",
       sectionHeading: "Search Businesses by Keyword",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Business Discovery",
       presubtitle: "Keyword-Based Search",
@@ -76,7 +76,7 @@ const HowItWorks = {
       description: "Choose your preferred directory or supported business data source based on your research requirements. Explore local business listings on Nextdoor, healthcare professionals on Practo, suppliers and manufacturers on Global Sources, customer reviews on Trustpilot, and business listings on Hotfrog. Source availability and supported search options may vary depending on the platform.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/13180/13180582.png",
       sectionHeading: "Choose Directory Source",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Multiple Sources",
       presubtitle: "Directory Selection",
@@ -87,7 +87,7 @@ const HowItWorks = {
       description: "Once you have selected your source and search criteria, initiate the extraction process. Our Global Directory Lead Generation Tool collects available information from supported listings, which may include business names, websites, phone numbers, email addresses, business categories, locations, descriptions, ratings, review counts, and supplier or service details. The extracted fields depend on the information accessible from each platform.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/13180/13180582.png",
       sectionHeading: "Extract Business Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Automated Extraction",
       presubtitle: "Business & Contact Details",
@@ -98,7 +98,7 @@ const HowItWorks = {
       description: "After extraction, review your collected business records in an organized format. Examine company names, contact details, websites, locations, categories, ratings, reviews, and other available information. Compare businesses across different sources to identify potential leads, research competitors, discover suppliers, evaluate customer feedback, and understand market opportunities.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/13180/13180582.png",
       sectionHeading: "Review Business Results",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Data Analysis",
       presubtitle: "Business Intelligence",
@@ -109,7 +109,7 @@ const HowItWorks = {
       description: "Once you have reviewed your results, export the collected business data in a supported format, such as CSV or Excel, if available. Use the extracted information for lead generation, supplier research, local business discovery, reputation analysis, market research, and sales planning. Contact details, ratings, reviews, and other fields depend on their availability and the supported extraction capabilities of each source.",
       imageSrc: "https://cdn-icons-png.flaticon.com/128/13180/13180582.png",
       sectionHeading: "Download or Export Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Data Export",
       presubtitle: "Business Growth & Research",
@@ -220,7 +220,7 @@ const WhatsAppGroup = () => {
             </div>
           </div>
           <Link
-            href="/signup"
+            href="/signup/"
             className="text-xs lg:text-base font-medium bg-blue-500 hover:bg-blue-400 text-white rounded-md py-4 lg:px-24 px-12 mb-3"
           >
             Try For Free

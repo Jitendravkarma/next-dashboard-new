@@ -41,7 +41,7 @@ const ContentItemList = ({title, content, subItems, btn}) => {
             {
                 btn &&
                 <div className="text-center mt-10">
-                    <Link href={'/signup'} target="_blank" className="bg-green-400 rounded-sm px-4 py-2 text-sm text-white mr-0 inline-block mb-2 lg:mt-0 uppercase">
+                    <Link href={'/signup/'} target="_blank" className="bg-green-400 rounded-sm px-4 py-2 text-sm text-white mr-0 inline-block mb-2 lg:mt-0 uppercase">
                       Start a Free Trial
                     </Link>
                 </div>

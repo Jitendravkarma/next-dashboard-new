@@ -7,7 +7,7 @@ export const LiveScrapingProps = {
   description:
     "Our Live Website Lead Generation tool fetches real-time data directly from live websites, including keywords, contact details, and Google Maps information (if available). It automates data collection for analysis and tailored applications. Whether you're a business, researcher, or marketer, our service ensures accurate, up-to-date insights to support your data-driven goals.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/livescrapingscreen.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 };
@@ -22,7 +22,7 @@ export const GooglesearchscraperProps = {
   description:
     "Our Google Search Lead Generation Tool extracts data like keywords, contact details, and Google Maps results efficiently. It automates data collection for analytics and custom applications. Ideal for businesses, researchers, and marketers, it delivers accurate, reliable insights for diverse data-driven needs.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/gscreen.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 };
@@ -37,7 +37,7 @@ export const BingsearchscraperProps = {
   description:
     "Our Bing Search Lead Generation Tool efficiently extracts valuable data from Bing search results, including keywords, contact information, and even Google Maps links when available. it automates the data collection process for analytics, lead generation, and custom applications. Perfect for businesses, researchers, and marketers, it provides precise, dependable insights to power your data-driven strategies.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/bingscreen.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 };
@@ -50,7 +50,7 @@ export const customleaduploadProps = {
   description:
     "Our Custom Lead Upload streamlines the process of importing and managing your own lead data through structured CSV uploads. It supports essential fields like customer name, phone, email, address, source, and category, ensuring clean and organized records. Designed to automate lead preparation for follow-ups, reporting, and CRM workflows, it’s perfect for businesses, sales teams, and agencies seeking reliable, ready-to-use lead data to drive efficient, data-driven engagement.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/customLeads.png",
   rightImg: "/assets/img/slider-images/all-in-one.jpg",
 };
@@ -63,7 +63,7 @@ export const metaAdsCrmProps = {
   description:
     "Meta Ads CRM seamlessly captures and manages leads generated from your Facebook and Instagram ads in real time. It integrates directly with Meta Instant Forms, Google Sheets, and secure Facebook App tokens to automate lead collection, synchronization, and organization. With flexible CRM connectivity, easy lead fetching, and export options, businesses can review, follow up, and download leads effortlessly. Ideal for marketers, agencies, and sales teams, Meta Ads CRM ensures accurate, reliable, and structured lead data to streamline campaigns and maximize conversion performance",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/metaAds.png",
   rightImg: "/assets/img/slider-images/all-in-one.jpg",
 };
@@ -78,7 +78,7 @@ export const DucksearchscraperProps = {
   description:
     "Our DuckDuckGo Search Lead Generation Tool captures key data from DuckDuckGo search results, including keywords, contact details, and location-related links—while respecting user privacy-focused platforms. It simplifies the data collection process for use in analytics, lead generation, and customized solutions. Ideal for privacy-conscious businesses, researchers, and digital marketers seeking clean, reliable, and real-time insights.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/duckscreen.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 };
@@ -93,7 +93,7 @@ export const FacebookscraperProps = {
   description:
     "Our Facebook Lead Generation Tool collects publicly available data like profile names, followers, likes, phone numbers, emails, and more. It’s perfect for marketers and researchers seeking quick, structured insights from Facebook pages and profiles.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/fbscreen.png",
   rightImg: "/assets/img/slider-images/fbscreen2.png",
 };
@@ -108,7 +108,7 @@ export const YoutubescraperProps = {
   description:
     "Our YouTube Lead Generation Tool collects public data like channel names, subscriber counts, video titles, views, likes, and descriptions. It's perfect for content research, competitor analysis, and tracking YouTube performance with ease.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/ytscreen.png",
   rightImg: "/assets/img/slider-images/ytscreen2.png",
 };
@@ -123,7 +123,7 @@ export const YahoosearchscraperProps = {
   description:
     "Our Yahoo Search Lead Generation Tool is designed to pull essential data directly from Yahoo search results—including keywords, business contact information, and location-based links. It streamlines data extraction for analytics, marketing insights, and custom tools. Whether you're in business, research, or digital marketing, this lead generation tool delivers trustworthy and timely data to support your strategic decisions.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/yahooscreen.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 };
@@ -248,7 +248,7 @@ export const HowitworksGooglesearchscraper = {
       description: "Start by typing in the specific search term you’re interested in. For example, you might search for 'schools in London contact details.' This search query will guide our Google Search Lead Generation Tool to provide precise results by generating leads from Google search results.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Generate Leads By Query", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -259,7 +259,7 @@ export const HowitworksGooglesearchscraper = {
       description: "Once you’ve entered your query, simply click the search button to start the extraction process. Our tool will begin generating leads from Google search results based on your input, utilizing advanced Google search lead generation tool APIs and Python-based extraction techniques.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Initiate the Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -270,7 +270,7 @@ export const HowitworksGooglesearchscraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of all emails found. Our lead generation service provides clear results, allowing you to quickly review and utilize the website lead generation tool output for your needs",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -281,7 +281,7 @@ export const HowitworksGooglesearchscraper = {
       description: "Once the extraction is complete, you’ll receive a detailed list of results. Review the information, which is presented in an easy-to-read format. This Google search lead generation tool lets you quickly use and analyze the data, making it valuable for various applications",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -292,7 +292,7 @@ export const HowitworksGooglesearchscraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -309,7 +309,7 @@ export const HowitworksBingsearchscraper = {
       description: "Start by typing in the specific search term you’re interested in. For example, you might search for 'schools in London contact details.' This search Keyword will guide our Bing Search Lead Generation Tool to provide precise results by generating leads from Bing search results.",
       imageSrc: "/assets/iconfonts/dashboard-icon/bing.png",
       sectionHeading: "Generate Leads By Keyword", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -320,7 +320,7 @@ export const HowitworksBingsearchscraper = {
       description: "Once you enter your query, simply click the search button to initiate the extraction process. Our tool will begin generating leads from Bing search results based on your input, leveraging advanced Bing search lead generation tool APIs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/bing.png",
       sectionHeading: "Initiate the Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -331,7 +331,7 @@ export const HowitworksBingsearchscraper = {
       description: "Once the extraction is complete, you’ll receive a neatly organized list of all the emails found. Our lead generation service delivers clear results, enabling you to quickly review and utilize the website lead generation tool output as needed.",
       imageSrc: "/assets/iconfonts/dashboard-icon/bing.png",
       sectionHeading: "Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -342,7 +342,7 @@ export const HowitworksBingsearchscraper = {
       description: "Once the extraction is complete, you’ll receive a detailed list of results, presented in an easy-to-read format. This Bing search lead generation tool allows you to quickly review, use, and analyze the data, making it valuable for a wide range of applications.",
       imageSrc: "/assets/iconfonts/dashboard-icon/bing.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -353,7 +353,7 @@ export const HowitworksBingsearchscraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/bing.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -370,7 +370,7 @@ export const HowitworksYahoosearchscraper = {
       description: "Start by typing the specific search term you're interested in. For example, you could search for 'schools in London contact details.' These search keywords will guide our Yahoo Search Lead Generation Tool to deliver precise results by generating leads from Yahoo search results.",
       imageSrc: "/assets/iconfonts/dashboard-icon/yahoo.png",
       sectionHeading: "Generate Leads By Keywords", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -381,7 +381,7 @@ export const HowitworksYahoosearchscraper = {
       description: "Once you enter your query, simply click the search button to begin the extraction process. Our tool will start generating leads from Yahoo search results based on your input, utilizing advanced Yahoo search lead generation tool APIs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/yahoo.png",
       sectionHeading: "Initiate the Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -392,7 +392,7 @@ export const HowitworksYahoosearchscraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of all the emails found. Our lead generation service delivers clear results, enabling you to quickly review and utilize the lead generation data for your needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/yahoo.png",
       sectionHeading: "Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -403,7 +403,7 @@ export const HowitworksYahoosearchscraper = {
       description: "Once the extraction is complete, you’ll receive a detailed list of results, presented in an easy-to-read format. This Yahoo search lead generation tool allows you to quickly use and analyze the data, making it valuable for a variety of applications.",
       imageSrc: "/assets/iconfonts/dashboard-icon/yahoo.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -414,7 +414,7 @@ export const HowitworksYahoosearchscraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/yahoo.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -431,7 +431,7 @@ export const HowitworksDucksearchscraper = {
       description: "Begin by entering the specific search term you’re interested in. For instance, you could search for 'schools in London contact details.' This query will direct our DuckDuckGo Search Lead Generation Tool to deliver precise results by extracting relevant data from DuckDuckGo search results.",
       imageSrc: "/assets/iconfonts/dashboard-icon/duckduckgo.png",
       sectionHeading: "Generate Leads By Query", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -442,7 +442,7 @@ export const HowitworksDucksearchscraper = {
       description: "After entering your query, click the search button to begin the extraction process. Our tool will efficiently generate leads from DuckDuckGo search results based on your input, utilizing sophisticated search lead generation tool APIs to ensure precise and accurate data retrieval.",
       imageSrc: "/assets/iconfonts/dashboard-icon/duckduckgo.png",
       sectionHeading: "Initiate the Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -453,7 +453,7 @@ export const HowitworksDucksearchscraper = {
       description: "Upon completion of the extraction, you’ll receive a well-organized list of all the emails identified. Our lead generation service delivers clear, actionable results, enabling you to efficiently review and utilize the data for your specific needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/duckduckgo.png",
       sectionHeading: "Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -464,7 +464,7 @@ export const HowitworksDucksearchscraper = {
       description: "Once the extraction is complete, you’ll receive a comprehensive list of results, presented in a clear and user-friendly format. This DuckDuckGo search lead generation tool enables you to quickly analyze and utilize the data, making it highly valuable for a wide range of applications.",
       imageSrc: "/assets/iconfonts/dashboard-icon/duckduckgo.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -475,7 +475,7 @@ export const HowitworksDucksearchscraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/duckduckgo.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Search Engine",
       presubtitle: "Lead Generation",
@@ -492,7 +492,7 @@ export const HowitworksFacebookscraper = {
       description: "Begin by entering the specific search term you’re interested in. For example, you might search for 'schools contact number in London.' This query will direct our Facebook Lead Generation Tool to retrieve precise results by extracting data from public Facebook profiles, including phone numbers, profile names, addresses, followers, and more.",
       imageSrc: "/assets/iconfonts/dashboard-icon/facebook.png",
       sectionHeading: "Generate Leads By Query", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -503,7 +503,7 @@ export const HowitworksFacebookscraper = {
       description: "Once you’ve entered your query, click the search button to initiate the extraction process. Our tool will begin collecting data from public Facebook profiles based on your input.",
       imageSrc: "/assets/iconfonts/dashboard-icon/facebook.png",
       sectionHeading: "Initiate the Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -514,7 +514,7 @@ export const HowitworksFacebookscraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of all profiles found on Facebook. This service delivers clear, actionable results, enabling you to efficiently review and utilize the data for your specific needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/facebook.png",
       sectionHeading: "Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -525,7 +525,7 @@ export const HowitworksFacebookscraper = {
       description: "Once the extraction is complete, you’ll receive a detailed list of results, presented in a clear and easy-to-read format. This tool allows you to quickly analyze and utilize the data, making it highly valuable for a variety of applications.",
       imageSrc: "/assets/iconfonts/dashboard-icon/facebook.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -536,7 +536,7 @@ export const HowitworksFacebookscraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/facebook.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -553,7 +553,7 @@ export const HowitworksYoutubescraper = {
       description: "Begin by entering the specific search term you're interested in. For example, you might search for 'schools YouTube details in London.' This query will guide our YouTube Lead Generation Tool to retrieve precise results, including channel details such as subscribers, videos, views, and more.",
       imageSrc: "/assets/iconfonts/dashboard-icon/youtube.png",
       sectionHeading: "Generate Leads By Query", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -564,7 +564,7 @@ export const HowitworksYoutubescraper = {
       description: "Once you’ve entered your query, click the search button to initiate the extraction process. Our tool will begin collecting results based on your input or selected keywords.",
       imageSrc: "/assets/iconfonts/dashboard-icon/youtube.png",
       sectionHeading: "Initiate the Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -575,7 +575,7 @@ export const HowitworksYoutubescraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of YouTube channel details. Our tool delivers clear results, allowing you to efficiently review and utilize the data for your specific needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/youtube.png",
       sectionHeading: "Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -586,7 +586,7 @@ export const HowitworksYoutubescraper = {
       description: "Once the extraction is complete, you’ll receive a detailed list of results of YouTube profiles. Review the information, which is presented in an easy-to-read format. This tool lets you quickly use and analyze the data, making it valuable for various applications",
       imageSrc: "/assets/iconfonts/dashboard-icon/youtube.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -597,7 +597,7 @@ export const HowitworksYoutubescraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/youtube.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Social Media",
       presubtitle: "Lead Generation",
@@ -614,7 +614,7 @@ export const HowitworksLiveScraping = {
       description: "Start lead generation by simply selecting a country and clicking the Start button. Instantly begin collecting efficient, targeted data tailored to your selected region—quick, easy, and hassle-free!",
       imageSrc: "/assets/iconfonts/dashboard-icon/live.png",
       sectionHeading: "Generate Leads By Country Name", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website Lead Generation",
       presubtitle: "Lead Generation",
@@ -625,7 +625,7 @@ export const HowitworksLiveScraping = {
       description: "Once you’ve select the country, simply click the start button to start the extraction process. Our tool will begin lead generation and start data collection from live websites",
       imageSrc: "/assets/iconfonts/dashboard-icon/live.png",
       sectionHeading: "Initiate the Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website Lead Generation",
       presubtitle: "Lead Generation",
@@ -636,7 +636,7 @@ export const HowitworksLiveScraping = {
       description: "Once the extraction is complete, you’ll receive an organized list of collected data from websites. Our Lice website lead generation service provides clear results, allowing you to quickly review and utilize the searched records easily.",
       imageSrc: "/assets/iconfonts/dashboard-icon/live.png",
       sectionHeading: "Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website Lead Generation",
       presubtitle: "Lead Generation",
@@ -647,7 +647,7 @@ export const HowitworksLiveScraping = {
       description: "Once the extraction is complete, you’ll receive a detailed list of results. Review the information, which is presented in an easy-to-read format. This tool lets you quickly use and analyze the data, making it valuable for various applications",
       imageSrc: "/assets/iconfonts/dashboard-icon/live.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website Lead Generation",
       presubtitle: "Lead Generation",
@@ -658,7 +658,7 @@ export const HowitworksLiveScraping = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/live.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website Lead Generation",
       presubtitle: "Lead Generation",
@@ -670,68 +670,68 @@ export const LiveScraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "XjvB_8ytM58?si=SsPUdkdZ3SrB15cL",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const LiveDataVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "ml-Jwi1ktlY?si=M40qSyirGaHz7Fx_",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const DuckScraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "dERJQhBtSd0?si=Loh6icLPQdttUsfU",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const FacebookScraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "S9xClhXFAu0?si=NvpNRjnf63QZ4gur",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const YoutubeScraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "6S46UhmaSwg?si=U0RJGj_DL2ekJFCD",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const GooglesearchscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "t_ziUplJMjc?si=NQ75yw6_Q6z7jPPE",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const BingsearchscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "FzhB9wRwZlA?si=BHbQJ6if3r1aMsOM",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const YahoosearchscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "w15iPuDbtBo?si=cQjcZkk8wgI6GjHx",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 export const metaAdsCrmVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 export const customLeadUploadVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "",
   buttonText: "Get Started",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 // Google map Scraper
@@ -746,7 +746,7 @@ export const GooglesmapscraperProps = {
   description:
     "Our Google Map Extractor extracts structured data like businesses, addresses, phone numbers, and reviews from Google Maps. Perfect for marketers and researchers, it streamlines geographic data collection, providing essential details for campaigns and analysis. A reliable tool for quick, accurate information from Google Maps.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/mscreen.png",
   rightImg: "/assets/img/slider-images/mscreen2.png",
 };
@@ -784,7 +784,7 @@ export const HowitworksGooglesmapscraper = {
       description: "After entering the URL, click the extract button to start the process. Our website lead generation software will scan the website for email addresses and other relevant data, utilizing efficient lead generation technology to ensure comprehensive extraction",
       imageSrc: "/assets/iconfonts/dashboard-icon/gmapIcon.png",
       sectionHeading: "Initiate the Lead Generation Process", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Map Search Engine",
       presubtitle: "Lead Generation",
@@ -795,7 +795,7 @@ export const HowitworksGooglesmapscraper = {
       description: "The lead generation tool identifies and extracts all available email addresses on the website, including those found on contact pages, footers, or other areas. Our lead generation tools make this process seamless, gathering information with precision",
       imageSrc: "/assets/iconfonts/dashboard-icon/gmapIcon.png",
       sectionHeading: "Extract Emails", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Map Search Engine",
       presubtitle: "Lead Generation",
@@ -806,7 +806,7 @@ export const HowitworksGooglesmapscraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of all emails found. Our lead generation service provides clear results, allowing you to quickly review and utilize the website lead generation tool output for your needs",
       imageSrc: "/assets/iconfonts/dashboard-icon/gmapIcon.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Map Search Engine",
       presubtitle: "Lead Generation",
@@ -817,7 +817,7 @@ export const HowitworksGooglesmapscraper = {
       description: "Review the extracted data in an organized format to identify the most relevant information. Our lead generation tools are designed for easy analysis, making it simple to leverage the data for lead generation or research purposes.",
       imageSrc: "/assets/iconfonts/dashboard-icon/gmapIcon.png",
       sectionHeading: "Analyze the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Map Search Engine",
       presubtitle: "Lead Generation",
@@ -828,7 +828,7 @@ export const HowitworksGooglesmapscraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/gmapIcon.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Map Search Engine",
       presubtitle: "Lead Generation",
@@ -840,7 +840,7 @@ export const GooglesmapscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "IHf_YM-Voqk?si=kjmj9UYR_qxD-EWx",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 
@@ -856,7 +856,7 @@ export const websitedatascraperProps = {
   description:
     "Our Website Lead Generation Tool helps extract essential details like emails, phone numbers, titles, descriptions, and keywords from any website URL. Perfect for lead generation, research, and contact info collection, it’s fast and efficient. Supports Python and Chrome, ideal for free or advanced lead generation to boost productivity effortlessly.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/webscreen.png",
   rightImg: "/assets/img/slider-images/webscreen2.jpg",
 };
@@ -887,7 +887,7 @@ export const Howitworkswebsitedatascraper = {
       description: "Start by entering the URL of the website you want to generate leads from. Our Website Lead Generation Tool allows you to extract email addresses from any website URL, whether it's the homepage or a specific page. This website lead generation process makes data collection easy and fast.",
       imageSrc: "/assets/iconfonts/dashboard-icon/website.png",
       sectionHeading: "Enter the Website URL", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -898,7 +898,7 @@ export const Howitworkswebsitedatascraper = {
       description: "After entering the URL, click the extract button to start the process. Our website lead generation software will scan the website for email addresses and other relevant data, utilizing efficient lead generation technology to ensure comprehensive extraction.",
       imageSrc: "/assets/iconfonts/dashboard-icon/website.png",
       sectionHeading: "Initiate the Lead Generation Process", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -909,7 +909,7 @@ export const Howitworkswebsitedatascraper = {
       description: "The lead generation tool identifies and extracts all available email addresses on the website, including those found on contact pages, footers, or other areas. Our lead generation tools make this process seamless, gathering information with precision.",
       imageSrc: "/assets/iconfonts/dashboard-icon/website.png",
       sectionHeading: "Extract Emails", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -920,7 +920,7 @@ export const Howitworkswebsitedatascraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of all emails found. Our lead generation service provides clear results, allowing you to quickly review and utilize the website lead generation tool output for your needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/website.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -931,7 +931,7 @@ export const Howitworkswebsitedatascraper = {
       description: "Review the extracted data in an organized format to identify the most relevant information. Our lead generation tools are designed for easy analysis, making it simple to leverage the data for lead generation or research purposes.",
       imageSrc: "/assets/iconfonts/dashboard-icon/website.png",
       sectionHeading: "Analyze the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -942,7 +942,7 @@ export const Howitworkswebsitedatascraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/website.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -954,7 +954,7 @@ export const websitedatascraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "FvonHQhouGI?si=VG8jDgiwpcqLsYsI",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 // Documnet Data Scraper
@@ -969,7 +969,7 @@ export const documentdatascraperProps = {
   description:
     "Our Document Lead Generation Tool extracts contact details like emails and phone numbers from .txt, .html, and .json files. It supports Python and Chrome, making it perfect for lead generation, research, or outreach. Simplify data extraction with our reliable, efficient, and versatile lead generation tool.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/docscreen.png",
   rightImg: "/assets/img/slider-images/docscreen2.jpg",
 };
@@ -996,7 +996,7 @@ export const Howitworksdocumentdatascraper = {
       description: "Start by uploading your document in one of the supported formats, such as .txt, .html, .json, and more. Our website lead generation tool and lead generation service accept a wide range of file types to accommodate various data extraction needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/docIcon.png",
       sectionHeading: "Upload Your Document", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1007,7 +1007,7 @@ export const Howitworksdocumentdatascraper = {
       description: "Once your document is uploaded, click the extract button to begin the website lead generation process. This lead generation tool will automatically start analyzing the content of your document to identify relevant data.",
       imageSrc: "/assets/iconfonts/dashboard-icon/docIcon.png",
       sectionHeading: "Initiate the Lead Generation Process", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1018,7 +1018,7 @@ export const Howitworksdocumentdatascraper = {
       description: "The lead generation tool will search through the document and extract all available email addresses and phone numbers from any country. This lead generation tool provides accurate and quick contact extraction for all your professional needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/docIcon.png",
       sectionHeading: "Extract Contact Information", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1029,7 +1029,7 @@ export const Howitworksdocumentdatascraper = {
       description: "After extraction, the lead generation tool will display the collected data, including email addresses and phone numbers. The information is organized in a way that makes it easy to review and use immediately.",
       imageSrc: "/assets/iconfonts/dashboard-icon/docIcon.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1040,7 +1040,7 @@ export const Howitworksdocumentdatascraper = {
       description: "Once the lead generation is complete, review the extracted data presented in a clear, organized format. This helps you quickly identify and leverage the most relevant information, using a reliable website lead generation tool Python setup or lead generation tool Chrome extension.",
       imageSrc: "/assets/iconfonts/dashboard-icon/docIcon.png",
       sectionHeading: "Analyze the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1051,7 +1051,7 @@ export const Howitworksdocumentdatascraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/docIcon.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1063,7 +1063,7 @@ export const documentdatascraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "1TrNt8Szv7Y?si=CxoPG9wLYOoFYd3a",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 // Image Data Scraper
@@ -1080,7 +1080,7 @@ export const imageDataScraperProps = {
   description:
     "Our Image Lead Generation Tool extracts images and embedded contact details like emails and phone numbers from websites. Supporting formats like .jpg, .png, and .webp, it’s a hassle-free solution for professionals seeking fast and efficient image lead generation for contact information and essential data extraction.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/imgscreen.png",
   rightImg: "/assets/img/slider-images/imgscreen2.jpg",
 };
@@ -1107,7 +1107,7 @@ export const HowitworksimageDataScraper = {
       description: "Start by uploading one or multiple image files in the supported formats, such as .jpg, .png, or .webp. This image lead generation tool allows both single and bulk uploads, making it easy to generate leads from images on websites with flexibility for your data extraction needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/imageIcon.png",
       sectionHeading: "Upload Your Images", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1118,7 +1118,7 @@ export const HowitworksimageDataScraper = {
       description: "Once the images are uploaded, the lead generation tool for images will automatically extract the text content from each image and display it in a textarea element, allowing you to generate leads from all images on a website for easy review.",
       imageSrc: "/assets/iconfonts/dashboard-icon/imageIcon.png",
       sectionHeading: "Initiate the Lead Generation Process", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1129,7 +1129,7 @@ export const HowitworksimageDataScraper = {
       description: "With the extracted text in the textarea, you have two options: click on the Extract Emails button to find and extract any email addresses within the text, or use the Extract Phone button to locate and pull out phone numbers. This feature is especially useful for those wanting to generate leads from images on websites free",
       imageSrc: "/assets/iconfonts/dashboard-icon/imageIcon.png",
       sectionHeading: "Extract Specific Information", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1140,7 +1140,7 @@ export const HowitworksimageDataScraper = {
       description: "After clicking the desired button, the extracted information is presented in an organized manner, allowing you to easily review and use the data obtained from the image lead generation tool.",
       imageSrc: "/assets/iconfonts/dashboard-icon/imageIcon.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1151,7 +1151,7 @@ export const HowitworksimageDataScraper = {
       description: "Once the lead generation is complete, review the extracted data in an organized format. This helps you easily identify and use the information most relevant to your needs, whether for contact management or other purposes.",
       imageSrc: "/assets/iconfonts/dashboard-icon/imageIcon.png",
       sectionHeading: "Analyze the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1162,7 +1162,7 @@ export const HowitworksimageDataScraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/imageIcon.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "File Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1174,7 +1174,7 @@ export const imageDataScraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "uGlkLHHHXSw?si=NOv7vA68g2DoocIG",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 
@@ -1190,7 +1190,7 @@ export const businessdirectoryscraperProps = {
   description:
     "Our Business Directory Lead Generation Tool efficiently extracts valuable contact details like emails and phone numbers from directories like Yellow Pages. Supporting various formats, it provides structured data extraction. Features include Yellow Pages email extractor and lead generation tools, offering free and flexible options for seamless lead generation and lead generation.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/dirscreen.png",
   rightImg: "/assets/img/slider-images/dirscreen2.jpg"
 };
@@ -1216,7 +1216,7 @@ export const Howitworksbusinessdirectoryscraper = {
       description: "Simplify the process of pulling contact details from large directories with the Business Directory Lead Generation Tool. This Yellow Pages lead generation tool and Yellow Pages data extractor saves time and reduces manual effort, making data collection more efficient.",
       imageSrc: "/assets/iconfonts/dashboard-icon/directoryIcon.png",
       sectionHeading: "Effortless Data Extraction", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1227,7 +1227,7 @@ export const Howitworksbusinessdirectoryscraper = {
       description: "Extract phone numbers and emails specific to key regions with our Yellow Pages email extractor and Yellow Pages lead generation tool, ensuring your contact lists are precise and actionable. This tool makes lead generation from Yellow Pages highly targeted.",
       imageSrc: "/assets/iconfonts/dashboard-icon/directoryIcon.png",
       sectionHeading: "Targeted Contact Information", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1238,7 +1238,7 @@ export const Howitworksbusinessdirectoryscraper = {
       description: "With support for multiple file formats like CSV and Excel, the Yellow Pages lead generation tool allows you to work with various directory types without compatibility concerns. This Yellow Pages lead generation software free download option is perfect for handling diverse data sources.",
       imageSrc: "/assets/iconfonts/dashboard-icon/directoryIcon.png",
       sectionHeading: "Flexible Data Handling", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1249,7 +1249,7 @@ export const Howitworksbusinessdirectoryscraper = {
       description: "Designed with a user-friendly interface, the Reoon Yellow Pages lead generation tool makes data extraction straightforward, even for users with minimal experience. This Yellow Pages lead generation tool (free) is accessible and easy to use for all.",
       imageSrc: "/assets/iconfonts/dashboard-icon/directoryIcon.png",
       sectionHeading: "Intuitive and Accessible", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -1261,7 +1261,7 @@ export const businessdirectoryscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "6GR_rHwR-r0?si=Z2yMBc4z-mT6qwio",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 // Whois DetaDownload
@@ -1276,7 +1276,7 @@ export const whoisdetadownloadProps = {
   description:
     "Our Whois Database Download service offers easy access to detailed Whois domain information, including ownership, IP data, and more. Download comprehensive Whois data in a convenient zip file format, ideal for Whois searches, domain lookups, and managing digital assets, including ICANN and IP queries.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/whoisscreen.png",
   rightImg: "/assets/img/slider-images/whoisscreen2.jpg",
 };
@@ -1359,7 +1359,7 @@ export const Howitworkswhoisdetadownload = {
       description: "Start by choosing the year and month for which you want to download whois database domain data. This step allows you to target specific registration periods that are relevant to your needs, ensuring precise whois database lookup.",
       imageSrc: "/assets/iconfonts/dashboard-icon/domain.png",
       sectionHeading: "Select Year and Month", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Whois Data Download",
       presubtitle: "Lead Generation",
@@ -1370,7 +1370,7 @@ export const Howitworkswhoisdetadownload = {
       description: "Once youve selected the desired timeframe, click the download button. The whois database provider service will compile all relevant whois domain information registered within the specified period, including whois IP and whois domain owner details.",
       imageSrc: "/assets/iconfonts/dashboard-icon/domain.png",
       sectionHeading: "Initiate the Download", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Whois Data Download",
       presubtitle: "Lead Generation",
@@ -1381,7 +1381,7 @@ export const Howitworkswhoisdetadownload = {
       description: "The compiled whois database data, including domain names, owner’s details, purchase dates, and more, will be packaged into a single zip file. You can download this file for easy access and storage, ideal for icann whois queries and whois IP lookup needs.",
       imageSrc: "/assets/iconfonts/dashboard-icon/domain.png",
       sectionHeading: "Download the Zip File", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Whois Data Download",
       presubtitle: "Lead Generation",
@@ -1392,7 +1392,7 @@ export const Howitworkswhoisdetadownload = {
       description: "After downloading, extract the zip file to view all the whois domain data. The information is organized for easy review, making it perfect for whois search, domain search whois functions, or managing whois com domain assets.",
       imageSrc: "/assets/iconfonts/dashboard-icon/domain.png",
       sectionHeading: "Extract and Review", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Whois Data Download",
       presubtitle: "Lead Generation",
@@ -1404,7 +1404,7 @@ export const whoisdetadownloadVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "4hmndvMq1rQ?si=yu4yTzlMWbMzObK3",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 // website detacenter
@@ -1422,7 +1422,7 @@ export const websitedetacenterProps = {
   description:
     "The Live Website Data is a powerful tool for extracting website data efficiently. It provides detailed results, including URLs, titles, emails, and phone numbers, Chrome extensions, and Excel exports. Ideal for research or LinkedIn lead generation, its your all-in-one lead generation solution.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/websiteDataCenter.png",
   rightImg: "/assets/img/slider-images/webscreen2.jpg",
 };
@@ -1454,7 +1454,7 @@ export const Howitworkswebsitedetacenter = {
       description: "Start by selecting the country you want to focus your search on to ensure more targeted results. This step is essential for refining your search in our website lead generation tool, helping you get precise information from specific regions.",
       imageSrc: "/assets/iconfonts/dashboard-icon/websiteIcon.png",
       sectionHeading: "Select Country", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website data",
       presubtitle: "Lead Generation",
@@ -1465,7 +1465,7 @@ export const Howitworkswebsitedetacenter = {
       description: "After selecting the country, enter the keyword or phrase you want to search for in the Live Website Data's search bar. This lead generation tool and lead generation service enables efficient data retrieval based on your Keywords, simplifying website lead generation for exact matches.",
       imageSrc: "/assets/iconfonts/dashboard-icon/websiteIcon.png",
       sectionHeading: "Enter Your Keywords", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website data",
       presubtitle: "Lead Generation",
@@ -1476,7 +1476,7 @@ export const Howitworkswebsitedetacenter = {
       description: "The system then scans for relevant information, including website URLs, titles, descriptions, keywords, emails, and phone numbers related to your query. With lead generation tools and lead generation tool Chrome integration, this website lead generation software automates the entire process, making extracting data from websites seamless.",
       imageSrc: "/assets/iconfonts/dashboard-icon/websiteIcon.png",
       sectionHeading: "Automated Scanning", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website data",
       presubtitle: "Lead Generation",
@@ -1487,7 +1487,7 @@ export const Howitworkswebsitedetacenter = {
       description: "Once a match is found, the tool presents you with detailed information in an organized manner for easy review. This feature is perfect for lead generation from LinkedIn or other platforms and is compatible with website lead generation tool Python setups and lead generation tools free options for further data processing.",
       imageSrc: "/assets/iconfonts/dashboard-icon/websiteIcon.png",
       sectionHeading: "Receive Detailed Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Live Website data",
       presubtitle: "Lead Generation",
@@ -1506,7 +1506,7 @@ export const justdialscraperProps = {
   description:
     "Our JustDial Lead Generation Tool extracts structured data like businesses, addresses, phone numbers, and reviews from Google Maps. Perfect for marketers and researchers, it streamlines geographic data collection, providing essential details for campaigns and analysis. A reliable tool for quick, accurate information from Google Maps.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/justdialscreen.png",
   rightImg: "/assets/img/slider-images/justdialscreen2.png",
 };
@@ -1543,7 +1543,7 @@ export const Howitworksjustdialscraper = {
     description: "Start by entering the city and the business category you're targeting. For instance, search for 'Plumbers in Mumbai' or 'Cafes in Bangalore.' This helps the Justdial Lead Generation Tool narrow down results to provide highly relevant business listings.",
     imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
     sectionHeading: "Generate Leads By Keyword",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -1554,7 +1554,7 @@ export const Howitworksjustdialscraper = {
     description: "Once you’ve entered your search query, click the Start button to begin the data extraction. The tool connects to Justdial and fetches the listings based on your inputs in real-time.",
     imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
     sectionHeading: "Initiate Lead Generation Process",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -1565,7 +1565,7 @@ export const Howitworksjustdialscraper = {
     description: "The lead generation tool collects key business information such as name, phone number, address, and service details. All relevant data is compiled and structured for easy access and filtering.",
     imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
     sectionHeading: "Extract Business Data",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -1576,7 +1576,7 @@ export const Howitworksjustdialscraper = {
     description: "Dive deeper into each business listing to extract additional hidden data such as verified phone numbers and GST numbers. Our Deep Extractor module ensures you retrieve enriched contact and compliance details for stronger lead qualification.",
     imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
     sectionHeading: "Deep Extractor",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -1587,7 +1587,7 @@ export const Howitworksjustdialscraper = {
     description: "Once the data is extracted, you can review the business listings in a clear, organized format. This lets you validate the results and decide on your next steps for outreach or marketing.",
     imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
     sectionHeading: "Review Extracted Listings",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -1598,7 +1598,7 @@ export const Howitworksjustdialscraper = {
     description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
     imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
     sectionHeading: "Export to CSV",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -1610,7 +1610,7 @@ export const justdialscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "OKzkToxybdc?si=JSTJsUPW9a3d9m8E",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 // IndiaMart Scraper
 
@@ -1624,7 +1624,7 @@ export const indiamartscraperProps = {
   description:
     "Our IndiaMart Extractor extracts structured data like businesses, addresses, phone numbers, and reviews from IndiaMarts. Perfect for marketers and researchers, it streamlines geographic data collection, providing essential details for campaigns and analysis. A reliable tool for quick, accurate information from IndiaMarts.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/indiamartscreen.png",
   rightImg: "/assets/img/slider-images/indiamartscreen2.png",
 };
@@ -1659,7 +1659,7 @@ export const justdialCrmProps = {
   description:
     "Our Justdial CRM helps you automatically collect, centralize, and manage customer enquiries from your Justdial account — without any API integration. It captures leads in real time directly from your Justdial dashboard and organizes them into a unified CRM panel. Perfect for sales teams and businesses that rely on Justdial for inbound leads, this tool ensures that no customer enquiry is ever missed.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/justdialscreen.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 };
@@ -1673,7 +1673,7 @@ export const indiaMartCrmProps = {
   description:
     "Our IndiaMART CRM is built to simplify lead management by automatically fetching and centralizing your IndiaMART enquiries — completely API-free. Once connected, the system continuously monitors your IndiaMART seller account to collect leads, customer messages, and contact details into one streamlined dashboard. Designed for businesses that depend on IndiaMART for B2B growth, this CRM keeps all your buyer interactions organized and actionable.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/indiamartscreen.png",
   rightImg: "/assets/img/slider-images/gscreen2.png",
 };
@@ -1687,7 +1687,7 @@ export const googleAdsCrmProps = {
   description:
     "Our Google Ads CRM is designed to capture and organize lead data directly from your Google Ads and website forms using secure Google Sheets integration. It streamlines lead collection for follow-ups, sales tracking, and campaign analysis. Whether you’re a business, agency, or marketer, this tool delivers accurate, real-time lead data to support faster conversions and smarter decision-making.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/GoogleAds.png",
   rightImg: "/assets/img/slider-images/all-in-one.jpg",
 };
@@ -1767,7 +1767,7 @@ export const HowitworksIndiamartCrm = {
         "Our IndiaMART Enquiry Lead Generation Tool is designed to simplify your lead collection process by automatically fetching customer enquiries from your IndiaMART seller account — no API required.",
       imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
       sectionHeading: "Introduction",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "IndiaMart CRM",
       presubtitle: "Lead Management",
@@ -1780,7 +1780,7 @@ export const HowitworksIndiamartCrm = {
         "Begin by selecting the current month’s date in the tool. This defines the time range for collecting leads from your IndiaMART account.",
       imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
       sectionHeading: "Set Date Range",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "IndiaMart CRM",
       presubtitle: "Lead Management",
@@ -1793,7 +1793,7 @@ export const HowitworksIndiamartCrm = {
         "Next, click the 'Fetch Leads' button. A new browser window will open automatically and redirect you to IndiaMART’s login page. Simply log in and enter your OTP to continue.",
       imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
       sectionHeading: "Login and Authenticate",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "IndiaMart CRM",
       presubtitle: "Lead Management",
@@ -1806,7 +1806,7 @@ export const HowitworksIndiamartCrm = {
         "Once logged in and your dashboard opens, return to the tool and click 'Fetch Leads' again. The lead generation tool will begin collecting your enquiries in real time.",
       imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
       sectionHeading: "Fetch Enquiries",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "IndiaMart CRM",
       presubtitle: "Lead Management",
@@ -1819,7 +1819,7 @@ export const HowitworksIndiamartCrm = {
         "Within a few minutes, leads will start appearing in your panel. Review and manage them easily from the dashboard — all your IndiaMART enquiries in one place.",
       imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
       sectionHeading: "View Collected Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "IndiaMart CRM",
       presubtitle: "Lead Management",
@@ -1832,7 +1832,7 @@ export const HowitworksIndiamartCrm = {
         "You can also select an older date to fetch past leads. Simply change the date and click 'Fetch Leads' again — the tool will collect and append older leads to your list.",
       imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
       sectionHeading: "Retrieve Old Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "IndiaMart CRM",
       presubtitle: "Lead Management",
@@ -1845,7 +1845,7 @@ export const HowitworksIndiamartCrm = {
         "After fetching your leads, you can directly connect with your customers through calls, WhatsApp, or messages — all from your central CRM dashboard.",
       imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
       sectionHeading: "Engage with Customers",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "IndiaMart CRM",
       presubtitle: "Lead Management",
@@ -1858,7 +1858,7 @@ export const indiaMartCrmVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "OKzkToxybdc?si=JSTJsUPW9a3d9m8E",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const HowitworksJustdialCrm = {
@@ -1873,7 +1873,7 @@ export const HowitworksJustdialCrm = {
         "Begin by entering the Justdial login page URL into the tool. Then, specify your target date and time. The lead generation tool will automatically collect all leads up to the selected date and time.",
       imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
       sectionHeading: "Enter Login Details",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Justdial CRM",
@@ -1886,7 +1886,7 @@ export const HowitworksJustdialCrm = {
         "Click the ‘Fetch Leads’ button to start the process. A new browser window will open and automatically redirect you to Justdial’s login page. Log in to your account and verify the OTP.",
       imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
       sectionHeading: "Fetch Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Justdial CRM",
@@ -1899,7 +1899,7 @@ export const HowitworksJustdialCrm = {
         "Once the Justdial dashboard opens, click the ‘Leads’ button to view your leads. Scroll down and click on any displayed lead to open its details page.",
       imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
       sectionHeading: "View Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Justdial CRM",
@@ -1912,7 +1912,7 @@ export const HowitworksJustdialCrm = {
         "Copy the URL from the browser’s address bar and paste it into the tool’s ‘Enquiry Panel URL’ input field. You can also select an older date to retrieve historical leads.",
       imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
       sectionHeading: "Paste Enquiry URL",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Justdial CRM",
@@ -1925,7 +1925,7 @@ export const HowitworksJustdialCrm = {
         "Click ‘Fetch Leads’ again. Within a few minutes, your leads will appear in the dashboard table. Once the process completes, review your extracted leads directly in the panel.",
       imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
       sectionHeading: "Review Extracted Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Justdial CRM",
@@ -1938,7 +1938,7 @@ export const HowitworksJustdialCrm = {
         "To collect older leads, simply change the date and time, then click the ‘Fetch Leads’ button again. The older leads will automatically be appended to your existing data.",
       imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
       sectionHeading: "Retrieve Old Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Justdial CRM",
@@ -1951,7 +1951,7 @@ export const HowitworksJustdialCrm = {
         "Once all steps are complete, your lead data is ready for export or review. Thank you for using Scrape Genius to simplify your Justdial lead management process.",
       imageSrc: "/assets/iconfonts/dashboard-icon/jdIcon.png",
       sectionHeading: "Process Complete",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Justdial CRM",
@@ -1969,7 +1969,7 @@ export const HowitworksMetaAdsCrm = {
         "Log in to your Facebook Business account. From the sidebar, click on ‘All Tools’ and search for ‘Instant Forms’ to access all your created lead forms.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Access Instant Forms",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -1982,7 +1982,7 @@ export const HowitworksMetaAdsCrm = {
         "Inside Instant Forms, click on ‘Lead Integration’ and choose ‘Google Sheets’. Create a new integration by selecting an existing Google Sheet or creating a new one.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Connect Google Sheets",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -1995,7 +1995,7 @@ export const HowitworksMetaAdsCrm = {
         "Open Google Drive and create a new Google Sheet. Click ‘Share’ and change access to ‘Anyone with the link’. Set the permission to ‘Viewer’ and copy the sheet URL.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Set Sheet Permissions",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -2008,7 +2008,7 @@ export const HowitworksMetaAdsCrm = {
         "Paste the Google Sheet URL into Facebook’s integration field and remove extra URL parameters. Select the sheet, choose your lead form, verify form details, and connect the dataset.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Finalize Lead Integration",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -2021,7 +2021,7 @@ export const HowitworksMetaAdsCrm = {
         "Paste the connected Google Sheet URL into the Meta Ads CRM tool, enter the sheet name, and click ‘Fetch Leads’. Your leads will be loaded into the dashboard automatically.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Fetch Sheet Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -2034,7 +2034,7 @@ export const HowitworksMetaAdsCrm = {
         "Visit the Facebook Developers portal, create a new app, select Ads and Content Management use cases, assign permissions, and generate a secure access token.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Create App Token",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -2047,7 +2047,7 @@ export const HowitworksMetaAdsCrm = {
         "Paste the generated Facebook App token into the tool, select your Facebook page and ad set, then click ‘Fetch Leads’ to retrieve leads directly from Meta Ads.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Fetch Ad Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -2060,7 +2060,7 @@ export const HowitworksMetaAdsCrm = {
         "Once leads are fetched, review them in the dashboard, set follow-ups, and easily download or export the records to Google Drive.",
       imageSrc: "/assets/iconfonts/dashboard-icon/meta.png",
       sectionHeading: "Review and Export Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "Meta Ads CRM",
@@ -2078,7 +2078,7 @@ export const HowitworksCsvUploadCrm = {
         "Create a CSV file with the required fields: title (customer name), phone, email, address, source, and category. Ensure all columns are correctly named for accurate data processing.",
       imageSrc: "/assets/iconfonts/dashboard-icon/excel.png",
       sectionHeading: "Prepare CSV",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "CSV Upload CRM",
@@ -2091,7 +2091,7 @@ export const HowitworksCsvUploadCrm = {
         "Upload the prepared CSV file into the tool using the upload option. The system will automatically read and validate the required fields.",
       imageSrc: "/assets/iconfonts/dashboard-icon/excel.png",
       sectionHeading: "Upload CSV",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "CSV Upload CRM",
@@ -2104,7 +2104,7 @@ export const HowitworksCsvUploadCrm = {
         "Once uploaded, the tool validates the CSV data and processes the records. Any missing or incorrect fields can be reviewed before final submission.",
       imageSrc: "/assets/iconfonts/dashboard-icon/excel.png",
       sectionHeading: "Validate Data",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "CSV Upload CRM",
@@ -2117,7 +2117,7 @@ export const HowitworksCsvUploadCrm = {
         "After successful processing, all leads are displayed in the dashboard table with customer details, source, and category information.",
       imageSrc: "/assets/iconfonts/dashboard-icon/excel.png",
       sectionHeading: "View Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "CSV Upload CRM",
@@ -2130,7 +2130,7 @@ export const HowitworksCsvUploadCrm = {
         "Once the data is displayed, the leads are ready for follow-ups. Assign status, schedule follow-ups, and track interactions directly from the CRM.",
       imageSrc: "/assets/iconfonts/dashboard-icon/excel.png",
       sectionHeading: "Follow-up Ready",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "CSV Upload CRM",
@@ -2143,7 +2143,7 @@ export const HowitworksCsvUploadCrm = {
         "After managing your leads, you can download or export the processed data for reporting, sharing, or external CRM usage.",
       imageSrc: "/assets/iconfonts/dashboard-icon/excel.png",
       sectionHeading: "Process Complete",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Lead Automation",
       presubtitle: "CSV Upload CRM",
@@ -2157,7 +2157,7 @@ export const justdialCrmVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "UHZ7LEqncZE?si=Vicp05EHbd4moWiz",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const HowitworksGoogleAdsCrm = {
@@ -2171,7 +2171,7 @@ export const HowitworksGoogleAdsCrm = {
         "Click on ‘Edit App Script’ and copy the provided Google Apps Script code. Create a new Google Sheet, rename the sheet to ‘Leads’, then navigate to Extensions → Apps Script and replace the default function with the copied code.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Create Apps Script",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Google Ads",
       presubtitle: "Lead Automation",
@@ -2184,7 +2184,7 @@ export const HowitworksGoogleAdsCrm = {
         "In Apps Script, click on ‘Deploy’ → ‘New Deployment’. Select ‘Web App’, enter a description, set access to ‘Anyone’, and deploy. Authorize access by selecting your account and confirming permissions.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Deploy Web App",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Google Ads",
       presubtitle: "Lead Automation",
@@ -2197,7 +2197,7 @@ export const HowitworksGoogleAdsCrm = {
         "Once deployment is complete, securely save the generated Deployment ID and Web App URL. Copy the URL to use it for lead collection in the tool.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Save Deployment URL",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Google Ads",
       presubtitle: "Lead Automation",
@@ -2210,7 +2210,7 @@ export const HowitworksGoogleAdsCrm = {
         "Paste the Web App URL into the tool’s input field and provide the Google Sheet URL where leads will be stored. Save the configuration to continue.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Connect Sheet",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Google Ads",
       presubtitle: "Lead Automation",
@@ -2223,7 +2223,7 @@ export const HowitworksGoogleAdsCrm = {
         "Copy the generated script tag from the tool and paste it into the head or body section of your website. This will display the lead capture form on your webpage.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Embed Lead Form",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Google Ads",
       presubtitle: "Lead Automation",
@@ -2236,7 +2236,7 @@ export const HowitworksGoogleAdsCrm = {
         "Copy the provided email address from the tool and share your Google Sheet with this email. Ensure the permission is set to ‘Viewer’ so the tool can read lead data.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Grant Sheet Access",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Google Ads",
       presubtitle: "Lead Automation",
@@ -2249,7 +2249,7 @@ export const HowitworksGoogleAdsCrm = {
         "Paste the Google Sheet URL into the tool, enter the sheet name, and click ‘Fetch Leads’. Your Google Ad leads will appear in the dashboard, ready for follow-ups or export.",
       imageSrc: "/assets/iconfonts/dashboard-icon/google.png",
       sectionHeading: "Fetch Leads",
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Google Ads",
       presubtitle: "Lead Automation",
@@ -2262,7 +2262,7 @@ export const googleAdsCrmVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "OKzkToxybdc?si=JSTJsUPW9a3d9m8E",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 
 export const Howitworksindiamartscraper = {
@@ -2274,7 +2274,7 @@ export const Howitworksindiamartscraper = {
     description: "Start by entering the city and the business category you're targeting. For instance, search for 'Digital Marketing Agency in Pune'. This helps the IndiaMart Lead Generation Tool narrow down results to provide highly relevant business listings.",
     imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
     sectionHeading: "Generate Leads By Keyword",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2285,7 +2285,7 @@ export const Howitworksindiamartscraper = {
     description: "Once you’ve entered your search query, click the generate leads button to begin the data extraction. The tool connects to IndiaMart and fetches the listings based on your inputs in real-time.",
     imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
     sectionHeading: "Initiate Lead Generation Process",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2296,7 +2296,7 @@ export const Howitworksindiamartscraper = {
     description: "The lead generation tool collects key business information such as name, phone number, address, and service details. All relevant data is compiled and structured for easy access and filtering.",
     imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
     sectionHeading: "Extract Business Data",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2307,7 +2307,7 @@ export const Howitworksindiamartscraper = {
     description: "Dive deeper into each business listing to extract additional hidden data such as verified phone numbers and GST numbers. Our Deep Extractor module ensures you retrieve enriched contact and compliance details for stronger lead qualification.",
     imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
     sectionHeading: "Deep Extractor",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2318,7 +2318,7 @@ export const Howitworksindiamartscraper = {
     description: "Once the data is extracted, you can review the business listings in a clear, organized format. This lets you validate the results and decide on your next steps for outreach or marketing.",
     imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
     sectionHeading: "Review Extracted Listings",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2329,7 +2329,7 @@ export const Howitworksindiamartscraper = {
     description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
     imageSrc: "/assets/iconfonts/dashboard-icon/indiamartIcon.png",
     sectionHeading: "Export to CSV",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2341,7 +2341,7 @@ export const indiamartscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "P7tQPPMeE5M?si=pe1PHj9xiJI7K_q1",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 // Sulekhs Scraper
 
@@ -2355,7 +2355,7 @@ export const sulekhascraperProps = {
   description:
     "Our Sulekha Extractor extracts structured data like businesses, addresses, phone numbers, and reviews from Sulekha. Perfect for marketers and researchers, it streamlines geographic data collection, providing essential details for campaigns and analysis. A reliable tool for quick, accurate information from Sulekhas.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/sulekhascreen.png",
   rightImg: "/assets/img/slider-images/sulekhascreen2.png",
 };
@@ -2390,7 +2390,7 @@ export const Howitworkssulekhascraper = {
     description: "Start by entering the city and the business category you're targeting. For instance, search for 'CBSE Schools in Pune' . This helps the Sulekha Lead Generation Tool narrow down results to provide highly relevant business listings.",
     imageSrc: "/assets/iconfonts/dashboard-icon/sulekha.png",
     sectionHeading: "Generate Leads By Keyword or URL",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2401,7 +2401,7 @@ export const Howitworkssulekhascraper = {
     description: "Once you’ve entered your search query, click the generate leads button to begin the data extraction. The tool connects to Sulekha and fetches the listings based on your inputs in real-time.",
     imageSrc: "/assets/iconfonts/dashboard-icon/sulekha.png",
     sectionHeading: "Initiate Lead Generation Process",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2412,7 +2412,7 @@ export const Howitworkssulekhascraper = {
     description: "The lead generation tool collects key business information such as name, phone number, address, and service details. All relevant data is compiled and structured for easy access and filtering.",
     imageSrc: "/assets/iconfonts/dashboard-icon/sulekha.png",
     sectionHeading: "Extract Business Data",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2423,7 +2423,7 @@ export const Howitworkssulekhascraper = {
     description: "Dive deeper into each business listing to extract additional hidden data such as verified phone numbers and GST numbers. Our Deep Extractor module ensures you retrieve enriched contact and compliance details for stronger lead qualification.",
     imageSrc: "/assets/iconfonts/dashboard-icon/sulekha.png",
     sectionHeading: "Deep Extractor",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2434,7 +2434,7 @@ export const Howitworkssulekhascraper = {
     description: "Once the data is extracted, you can review the business listings in a clear, organized format. This lets you validate the results and decide on your next steps for outreach or marketing.",
     imageSrc: "/assets/iconfonts/dashboard-icon/sulekha.png",
     sectionHeading: "Review Extracted Listings",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2445,7 +2445,7 @@ export const Howitworkssulekhascraper = {
     description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
     imageSrc: "/assets/iconfonts/dashboard-icon/sulekha.png",
     sectionHeading: "Export to CSV",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2457,7 +2457,7 @@ export const sulekhascraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "iYIHs4DE3hE?si=tC9PcLigMuK4KN-M",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 // Trade India Scraper
 
@@ -2471,7 +2471,7 @@ export const tradeindiascraperProps = {
   description:
     "Our TradeIndia Lead Generation Tool automates the extraction of business profiles, product data, and contact details from TradeIndia. It helps exporters, importers, and B2B marketers connect with verified suppliers and clients.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/tradeindiascreen.png",
   rightImg: "/assets/img/slider-images/tradeindiascreen2.png",
 };
@@ -2508,7 +2508,7 @@ export const Howitworkstradeindiascraper = {
     description: "Start by entering the city and the business category you're targeting. For instance, search for 'agricultural equipment in Nodia' . This helps the Trade India Lead Generation Tool narrow down results to provide highly relevant business listings.",
     imageSrc: "/assets/iconfonts/dashboard-icon/tradeindia.png",
     sectionHeading: "Generate Leads By Keyword",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2519,7 +2519,7 @@ export const Howitworkstradeindiascraper = {
     description: "Once you’ve entered your search query, click the generate leads button to begin the data extraction. The tool connects to Trade India and fetches the listings based on your inputs in real-time.",
     imageSrc: "/assets/iconfonts/dashboard-icon/tradeindia.png",
     sectionHeading: "Initiate Lead Generation Process",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2530,7 +2530,7 @@ export const Howitworkstradeindiascraper = {
     description: "The lead generation tool collects key business information such as name, phone number, address, and service details. All relevant data is compiled and structured for easy access and filtering.",
     imageSrc: "/assets/iconfonts/dashboard-icon/tradeindia.png",
     sectionHeading: "Extract Business Data",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2541,7 +2541,7 @@ export const Howitworkstradeindiascraper = {
     description: "Dive deeper into each business listing to extract additional hidden data such as verified phone numbers and GST numbers. Our Deep Extractor module ensures you retrieve enriched contact and compliance details for stronger lead qualification.",
     imageSrc: "/assets/iconfonts/dashboard-icon/tradeindia.png",
     sectionHeading: "Deep Extractor",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2552,7 +2552,7 @@ export const Howitworkstradeindiascraper = {
     description: "Once the data is extracted, you can review the business listings in a clear, organized format. This lets you validate the results and decide on your next steps for outreach or marketing.",
     imageSrc: "/assets/iconfonts/dashboard-icon/tradeindia.png",
     sectionHeading: "Review Extracted Listings",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2563,7 +2563,7 @@ export const Howitworkstradeindiascraper = {
     description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
     imageSrc: "/assets/iconfonts/dashboard-icon/tradeindia.png",
     sectionHeading: "Export to CSV",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2575,7 +2575,7 @@ export const tradeindiascraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "qc7_yiUhtCc?si=3M6Nq78MVcEQpJzP",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 // ExportersIndia Scraper
 
@@ -2589,7 +2589,7 @@ export const exportersindiascraperProps = {
   description:
     "Our ExportersIndia Lead Generation Tool helps you collect data like business listings, contact details, product info, and company profiles from ExportersIndia.com. It's great for finding leads, doing market research, or building a business database.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/exportersscreen.png",
   rightImg: "/assets/img/slider-images/exportersscreen2.png",
 };
@@ -2625,7 +2625,7 @@ export const Howitworksexportersindiascraper = {
       description: "After entering the URL, click the extract button to start the process. Our website lead generation software will scan the website for email addresses and other relevant data, utilizing efficient lead generation technology to ensure comprehensive extraction",
       imageSrc: "/assets/iconfonts/dashboard-icon/exporters.png",
       sectionHeading: "Initiate the Lead Generation Process", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "B2B Directory Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2636,7 +2636,7 @@ export const Howitworksexportersindiascraper = {
     description: "The lead generation tool collects key business information such as name, phone number, address, and service details. All relevant data is compiled and structured for easy access and filtering.",
     imageSrc: "/assets/iconfonts/dashboard-icon/exporters.png",
     sectionHeading: "Extract Business Data",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2647,7 +2647,7 @@ export const Howitworksexportersindiascraper = {
     description: "Dive deeper into each business listing to extract additional hidden data such as verified phone numbers and GST numbers. Our Deep Extractor module ensures you retrieve enriched contact and compliance details for stronger lead qualification.",
     imageSrc: "/assets/iconfonts/dashboard-icon/exporters.png",
     sectionHeading: "Deep Extractor",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2658,7 +2658,7 @@ export const Howitworksexportersindiascraper = {
     description: "Once the data is extracted, you can review the business listings in a clear, organized format. This lets you validate the results and decide on your next steps for outreach or marketing.",
     imageSrc: "/assets/iconfonts/dashboard-icon/exporters.png",
     sectionHeading: "Review Extracted Listings",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2669,7 +2669,7 @@ export const Howitworksexportersindiascraper = {
     description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
     imageSrc: "/assets/iconfonts/dashboard-icon/exporters.png",
     sectionHeading: "Export to CSV",
-    link: "/signup",
+    link: "/signup/",
     buttonText: "Try Now",
     pretitle: "B2B Directory Lead Generation Tool",
     presubtitle: "Lead Generation",
@@ -2681,7 +2681,7 @@ export const exportersindiascraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "rLrtvQ9TkKc?si=5ftwlWawyaJT-fpP",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 // Email Scraper
 
@@ -2695,7 +2695,7 @@ export const emailscraperProps = {
   description:
     "Our Bulk Email Lead Generation Tool efficiently extracts email addresses from websites, search engine results, or custom sources. Designed for marketers, researchers, and lead generation professionals, it automates the process of gathering valid email data at scale.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/emailscreen.png",
   rightImg: "/assets/img/slider-images/emailscreen2.png",
 };
@@ -2725,7 +2725,7 @@ export const Howitworksemailscraper = {
       description: "After entering the Keyword, click the extract button to start the process. Our lead generation software will scan the website for email addresses , utilizing efficient lead generation technology to ensure comprehensive extraction",
       imageSrc: "/assets/iconfonts/dashboard-icon/email.png",
       sectionHeading: "Initiate the Lead Generation Process", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Email Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2736,7 +2736,7 @@ export const Howitworksemailscraper = {
       description: "The lead generation tool identifies and extracts all available email addresses on the website, including those found on contact pages, footers, or other areas. Our lead generation tools make this process seamless, gathering information with precision",
       imageSrc: "/assets/iconfonts/dashboard-icon/email.png",
       sectionHeading: "Extract Emails", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Email Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2747,7 +2747,7 @@ export const Howitworksemailscraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of all emails found. Our lead generation service provides clear results, allowing you to quickly review and utilize the website lead generation tool output for your needs",
       imageSrc: "/assets/iconfonts/dashboard-icon/email.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Email Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2758,7 +2758,7 @@ export const Howitworksemailscraper = {
       description: "Review the extracted data in an organized format to identify the most relevant information. Our lead generation tools are designed for easy analysis, making it simple to leverage the data for lead generation or research purposes.",
       imageSrc: "/assets/iconfonts/dashboard-icon/email.png",
       sectionHeading: "Analyze the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Email Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2769,7 +2769,7 @@ export const Howitworksemailscraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/email.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Email Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2781,7 +2781,7 @@ export const emailscraperVideo = {
   heading: "<span className='text-blue-500'>Watch a</span>Demo",
   videoUrl: "lYoNYTFTTE8",
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 // Phone Scraper
 
@@ -2795,7 +2795,7 @@ export const phonescraperProps = {
   description:
     "Our Bulk Phone Number Lead Generation Tool automates the extraction of phone numbers from websites, online directories, and search results. It’s ideal for businesses, sales teams, and data researchers needing large volumes of contact numbers.",
   buttonText: "Try For Free",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
   leftImg: "/assets/img/slider-images/phonescreen.png",
   rightImg: "/assets/img/slider-images/phonescreen2.png",
 };
@@ -2823,7 +2823,7 @@ export const Howitworksphonescraper = {
       description: "After entering the URL, click the extract button to start the process. Our website lead generation software will scan the website for email addresses and other relevant data, utilizing efficient lead generation technology to ensure comprehensive extraction",
       imageSrc: "/assets/iconfonts/dashboard-icon/phone.png",
       sectionHeading: "Initiate the Lead Generation Process", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Phone Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2834,7 +2834,7 @@ export const Howitworksphonescraper = {
       description: "The lead generation tool identifies and extracts all available phone on the website, including those found on contact pages, footers, or other areas. Our lead generation tools make this process seamless, gathering information with precision",
       imageSrc: "/assets/iconfonts/dashboard-icon/phone.png",
       sectionHeading: "Extract Phone", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Phone Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2845,7 +2845,7 @@ export const Howitworksphonescraper = {
       description: "Once the extraction is complete, you’ll receive an organized list of all Phone Numbers found. Our lead generation service provides clear results, allowing you to quickly review and utilize the website lead generation tool output for your needs",
       imageSrc: "/assets/iconfonts/dashboard-icon/phone.png",
       sectionHeading: "Review the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Phone Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2856,7 +2856,7 @@ export const Howitworksphonescraper = {
       description: "Review the extracted data in an organized format to identify the most relevant information. Our lead generation tools are designed for easy analysis, making it simple to leverage the data for lead generation or research purposes.",
       imageSrc: "/assets/iconfonts/dashboard-icon/phone.png",
       sectionHeading: "Analyze the Results", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Phone Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2867,7 +2867,7 @@ export const Howitworksphonescraper = {
       description: "Finally, you have the option to download or export the data in CSV format, ready for further use. Whether for research, lead generation, or contacting businesses.",
       imageSrc: "/assets/iconfonts/dashboard-icon/phone.png",
       sectionHeading: "Download or Export Data", // Dynamic section heading
-      link: "/signup",
+      link: "/signup/",
       buttonText: "Try Now",
       pretitle: "Bulk Phone Lead Generation Tool",
       presubtitle: "Lead Generation",
@@ -2880,7 +2880,7 @@ export const phonescraperVideo = {
   videoUrl: "Tyhmu_RS-eU?si=ILmsLFyfavSNCEaK",
 
   buttonText: "Try Free Trial",
-  buttonLink: "/signup",
+  buttonLink: "/signup/",
 };
 // Dynamic data arrays
 export const aboutuswhowearecontent = [

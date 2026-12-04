@@ -238,13 +238,13 @@ export const seo_email_veri = page(
 );
 
 export const seo_phone_veri = page(
-  `/services/phone-number-verification/`,
+  `/services/phone-verification/`,
   `Phone Number Verification - Check Carrier & Location Details | Scrape Genius`,
   `Verify phone numbers in bulk using a CSV file. Retrieve available telecom operator and carrier names, state, country, and geographic details to validate phone number data, clean contact lists, and improve business lead quality.`
 );
 
 export const seo_whatsapp_veri = page(
-  `/services/whatsapp-number-verification/`,
+  `/services/whatsapp-verification/`,
   `WhatsApp Number Verification - Check WhatsApp Registration | Scrape Genius`,
   `Check phone numbers in bulk using a CSV file to identify whether they are registered on WhatsApp, based on available verification results. Organize registered, not registered, and unknown statuses to clean contact lists and support targeted WhatsApp business communication.`
 );
@@ -268,31 +268,31 @@ export const seo_social_media = page(
 );
 
 export const seo_mlmdiary = page(
-  `/services/mlm-diary-scraper/`,
+  `/services/mlmdiary-scraper/`,
   `MLM Diary Lead Generation Tool - Extract MLM Leads & Contact Data | Scrape Genius`,
   `Extract available MLM Diary data, including member names, phone numbers, email addresses, MLM company details, business profiles, locations, and other available information for network marketing prospecting and lead generation.`
 );
 
 export const seo_msme_company = page(
-  `/services/msme-company-scraper/`,
+  `/services/msme-company/`,
   `MSME Company Lead Generation Tool - Extract MSME Business Data | Scrape Genius`,
   `Extract available Indian MSME business data, including company names, contact details, websites, email addresses, phone numbers, Udyam registration details, business addresses, PIN codes, industry classifications, and other available information for B2B lead generation and business research.`
 );
 
 export const seo_pvt_ltd = page(
-  `/services/pvt-ltd-company-scraper/`,
+  `/services/pvt-ltd-scraper/`,
   `Pvt Ltd Company Lead Generation Tool - Extract Private Limited Company Data | Scrape Genius`,
   `Extract available private limited company data, including company names, CIN, websites, phone numbers, email addresses, social media profiles, registered addresses, director details, incorporation dates, and other available corporate information for B2B lead generation and business research.`
 );
 
 export const seo_company_scraper = page(
-  `/services/company-contact-scraper/`,
+  `/services/company-scraper/`,
   `Company Contact Lead Generation Tool - Extract Business Contacts & Leads | Scrape Genius`,
   `Extract company contact information in bulk by uploading a CSV file containing company names and city names. Discover available phone numbers, email addresses, websites, social media profiles, business addresses, company categories, and other business details to build targeted B2B lead lists and support sales prospecting and market research.`
 );
 
 export const seo_gst_no = page(
-  `/services/gst-number-scraper/`,
+  `/services/gst-no-scraper/`,
   `GST Number Lead Generation Tool - Find GSTIN & Business Details | Scrape Genius`,
   `Find GST registration details using company names or GST numbers. Extract available GSTIN, legal names, trade names, registration dates, business addresses, registration status, phone numbers, email addresses, and other available business information for lead generation and company research.`
 );

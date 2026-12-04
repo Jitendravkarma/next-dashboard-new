@@ -250,7 +250,7 @@ const Header = ({ local_varaiable, ThemeChanger }) => {
                         <div className="header-right">
                             <div className="responsive-headernav">
                                 <div className="header-nav-right">
-                                    <Link href={"/signup"}
+                                    <Link href={"/signup/"}
                                         className="uppercase rounded-sm p-2 md:py-1 hidden sm:inline-block text-xs border border-blue-100 bg-green-100 hover:bg-green-200 animate-pulse"
                                         title="free trial"
                                     >
