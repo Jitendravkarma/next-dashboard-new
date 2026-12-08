@@ -266,10 +266,10 @@ export default function Footer() {
               </p>
 
               <div className="flex items-center gap-2">
-                <div>
+                {/* <div>
                   <span><b>GST No:</b> 23BRIPG2840N1ZQ</span>
                 </div>
-                |
+                | */}
                 <div>
                   <span><b>D-U-N-S No:</b> 767598718</span>
                 </div>
