@@ -129,29 +129,26 @@ export default function Footer() {
       )}
 
       {/* ================= FOOTER ================= */}
-      <footer className="bg-white text-gray-800 border-t border-gray-100">
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <footer
+        className="bg-gray-50 text-gray-800"
+        style={{ borderTop: "1px solid #e5e7eb" }}
+      >
+        <div className="p-7" style={{ maxWidth: "80rem", margin: "0 auto" }}>
 
           {/* Footer Main */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-14 lg:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-3">
 
             {/* BRAND COLUMN */}
-            <div className="lg:col-span-4">
-
+            <div>
               <Link href="/" aria-label="Scrape Genius Home">
                 <img
-                  src={`${
-                    process.env.NODE_ENV === "production"
-                      ? basePath
-                      : ""
-                  }${logo.dark}`}
+                  src={`${process.env.NODE_ENV === "production" ? basePath : ""}${logo.dark}`}
                   alt="Scrape Genius"
-                  className="w-44 object-contain"
+                  className="w-44"
                 />
               </Link>
 
-              <p className="mt-6 text-sm text-gray-500 leading-7 max-w-sm">
+              <p className="mt-6 text-sm text-gray-500" style={{ lineHeight: 1.75, maxWidth: "24rem" }}>
                 Scrape Genius is a powerful B2B lead generation
                 platform that helps businesses discover verified
                 leads from Google Maps, IndiaMART, JustDial and
@@ -160,14 +157,12 @@ export default function Footer() {
               </p>
 
               {/* Social Media */}
-              <div className="mt-8">
-
+              <div className="mt-6">
                 <h4 className="text-sm font-bold text-gray-900 mb-4">
                   Connect With Us
                 </h4>
 
-                <div className="flex gap-3">
-
+                <div className="flex gap-2">
                   {socialLinks
                     .filter((item) => item.url)
                     .map((item) => (
@@ -178,109 +173,78 @@ export default function Footer() {
                         rel="noopener noreferrer"
                         aria-label={item.name}
                         title={item.name}
-                        className={`w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100 text-gray-600 border border-gray-200 text-lg transition-all duration-300 hover:text-white hover:-translate-y-1 hover:border-transparent ${item.color}`}
+                        className="inline-flex items-center px-3 py-1 rounded-full bg-gray-200 hover:bg-gray-300 text-gray-700 text-lg transition duration-300 hover:scale-105"
                       >
                         <i className={item.icon} />
                       </Link>
                     ))}
-
                 </div>
               </div>
-
             </div>
 
             {/* NAVIGATION COLUMNS */}
-            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-10">
-
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
               {footerSections.map((section) => (
                 <div key={section.title}>
 
                   {/* Section Heading */}
                   <div className="mb-6">
-
-                    <div className="flex items-center gap-2">
-
-                      <span className="w-9 h-9 flex items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                    <div className="flex items-center gap-2 mb-3">
+                      <span className="inline-flex items-center px-2 py-1 rounded-md bg-gray-200 text-blue-600">
                         <i className={`${section.icon} text-lg`} />
                       </span>
 
-                      <h3 className="text-base font-bold text-gray-900">
+                      <h3 className="text-lg font-bold text-gray-900">
                         {section.title}
                       </h3>
-
                     </div>
 
-                    <div className="w-10 h-[2px] bg-blue-600 rounded-full mt-4" />
-
+                    <div className="bg-blue-600 rounded-full" style={{ width: 40, height: 2 }} />
                   </div>
 
                   {/* Links */}
-                  <ul className="space-y-3">
-
+                  <ul className="space-y-2">
                     {section.links.map((link) => (
                       <li key={link.url}>
-
                         <Link
                           href={link.url}
-                          className="group flex items-center gap-2 text-[13px] text-gray-500 hover:text-blue-600 transition-all duration-200"
+                          className="inline-flex items-center gap-1 text-sm text-gray-500 transition duration-300 hover:scale-105"
                         >
-
-                          <i className="ri-arrow-right-s-line text-blue-500 text-base opacity-60 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-
-                          <span className="group-hover:translate-x-0.5 transition-transform">
-                            {link.title}
-                          </span>
-
+                          <i className="ri-arrow-right-s-line text-blue-600 text-lg" />
+                          <span>{link.title}</span>
                         </Link>
-
                       </li>
                     ))}
-
                   </ul>
 
                 </div>
               ))}
-
             </div>
 
           </div>
 
           {/* BOTTOM BAR */}
-          <div className="border-t border-gray-200 py-6">
+          <div className="py-3 text-center text-xs" style={{ borderTop: "1px solid #e5e7eb" }}>
+            <p className="text-gray-500 mb-1">
+              © {new Date().getFullYear()}{" "}
+              <Link
+                href="https://neuralnetics.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-gray-700 transition"
+              >
+                Neuralnetics Technologies Pvt. Ltd.
+              </Link>
+              {" "}All Rights Reserved.
+            </p>
 
-            <div className="text-center flex justify-center items-center gap-2 flex-col text-xs">
-
-              <p className="text-gray-500">
-                © {new Date().getFullYear()}{" "}
-
-                <Link
-                  href="https://neuralnetics.io/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-gray-700 hover:text-blue-600 transition-colors"
-                >
-                  Neuralnetics Technologies Pvt. Ltd.
-                </Link>
-
-                {" "}All Rights Reserved.
-              </p>
-
-              <div className="flex items-center gap-2">
-                {/* <div>
-                  <span><b>GST No:</b> 23BRIPG2840N1ZQ</span>
-                </div>
-                | */}
-                <div>
-                  <span><b>D-U-N-S No:</b> 767598718</span>
-                </div>
-              </div>
-
-            </div>
-
+            {/* <p className="text-gray-500"><b>GST No:</b> 23BRIPG2840N1ZQ</p> */}
+            <p className="text-gray-500">
+              <b>D-U-N-S No:</b> 767598718
+            </p>
           </div>
 
         </div>
-
       </footer>
 
       {/* ================= FLOATING BUTTONS ================= */}
