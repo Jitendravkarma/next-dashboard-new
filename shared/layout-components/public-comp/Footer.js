@@ -136,10 +136,10 @@ export default function Footer() {
         <div className="p-7" style={{ maxWidth: "80rem", margin: "0 auto" }}>
 
           {/* Footer Main */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 py-3">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 lg:gap-8 py-3">
 
             {/* BRAND COLUMN */}
-            <div>
+            <div className="col-span-1 md:col-span-5">
               <Link href="/" aria-label="Scrape Genius Home">
                 <img
                   src={`${process.env.NODE_ENV === "production" ? basePath : ""}${logo.dark}`}
@@ -183,7 +183,7 @@ export default function Footer() {
             </div>
 
             {/* NAVIGATION COLUMNS */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="col-span-1 md:col-span-7 grid grid-cols-1 lg:grid-cols-3 gap-8">
               {footerSections.map((section) => (
                 <div key={section.title}>
 
