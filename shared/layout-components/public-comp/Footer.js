@@ -248,7 +248,7 @@ export default function Footer() {
           {/* BOTTOM BAR */}
           <div className="border-t border-gray-200 py-6">
 
-            <div className="text-center flex justify-between text-xs">
+            <div className="text-center flex justify-center items-center gap-2 flex-col text-xs">
 
               <p className="text-gray-500">
                 © {new Date().getFullYear()}{" "}
