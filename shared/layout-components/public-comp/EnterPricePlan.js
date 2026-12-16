@@ -8,7 +8,7 @@ const EnterPricePlan = () => {
     "Custom integrations",
     // "Dedicated account manager",
     "Priority 24/7 support",
-    "API accesses",
+    "API & Webhook Access",
   ];
 
   return (
