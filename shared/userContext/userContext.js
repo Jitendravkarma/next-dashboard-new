@@ -13,16 +13,16 @@ export const UserProvider = ({ children }) => {
     basicOld: "18,750",
     standard: "20,999",
     standardOld: "26,250",
-    pro: "24,999", 
+    pro: "49,999", 
     gold: "74,999", 
     platinum: "1,49,999", 
-    proOld: "31,250", 
+    proOld: "59,998", 
     goldOld: '93,750', 
     platinumOld: '2,00,000',
     liteLink: "https://rzp.io/rzp/tg2J9z0", 
     basicLink: "https://rzp.io/rzp/K0F7QO1d", 
     standardLink: "https://rzp.io/rzp/ZXfq7mDE", 
-    proLink: "https://rzp.io/rzp/Mr9bmyT", 
+    proLink: "https://rzp.io/rzp/U7TddP0", 
     goldLink: "https://rzp.io/rzp/zqZEWbt", 
     platinumLink: "https://rzp.io/rzp/TRAw3NDe", 
     priceTag: "₹",
@@ -60,7 +60,7 @@ export const UserProvider = ({ children }) => {
     secondGSTBuy: "https://rzp.io/rzp/Rv8qIYi",
     thirdGSTBuy: "https://rzp.io/rzp/ZpFQvSpO",
   }
-  const [ selectedSilverPlan, setSelectedSilverPlan ] = useState({ plan_name: 'pro', price: '24,999', old_price: "31,250", price_link: "https://rzp.io/rzp/Mr9bmyT", sub_title: 'Perfect for large businesses and enterprises', plan_features: ["50 License Keys"] });
+  const [ selectedSilverPlan, setSelectedSilverPlan ] = useState({ plan_name: 'pro', price: '49,999', old_price: "59,998", price_link: "https://rzp.io/rzp/U7TddP0", sub_title: 'Perfect for large businesses and enterprises', plan_features: ["50 License Keys"] });
   const [ silverPlans, setSilverPlans ] = useState([]);
   const [isVerfified, setIsVerified] = useState(true); // Initialize with false
   const [isAuthenticated, setIsAuthenticated] = useState(false); // Initialize with false

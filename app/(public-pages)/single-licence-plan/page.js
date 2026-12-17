@@ -20,6 +20,19 @@ const PricingPage = () => {
           <PriceTable singleuser={true}/>
         </div>
 
+        {/* <div className="mt-4 flex items-center justify-center gap-2 text-xs text-gray-600">
+          <span className="text-green-600">✓</span>
+          <span>
+            All prices and plans exclusive <strong className="text-gray-900">18% GST</strong>
+          </span>
+        </div> */}
+      </section>
+
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-6">
+          <PriceCredits/>
+        </div>
+
         <div className="mt-4 flex items-center justify-center gap-2 text-xs text-gray-600">
           <span className="text-green-600">✓</span>
           <span>
