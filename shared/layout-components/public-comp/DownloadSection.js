@@ -10,7 +10,7 @@ const DownloadSection = () => {
   const contactLinks = [
     {
       title: "Mail Now",
-      url: `mailto:support@designcollection.in`,
+      url: `mailto:support@scrapegenius.com`,
       icon: "ri-mail-line"
     },
     {

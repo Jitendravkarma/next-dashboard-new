@@ -18,10 +18,10 @@ const ContactUs = () => {
             We also available on <br />
             <Link
                 target="_blank"
-                href={`mailto:support@designcollection.in`}
+                href={`mailto:support@scrapegenius.com`}
                 className="text-blue-500 underline"
             >
-                support@designcollection.in
+                support@scrapegenius.com
             </Link>
             </span>, 
             icon: "/assets/img/mail.png"
@@ -72,7 +72,7 @@ const ContactUs = () => {
             role: "Technical Head",
             gen: 'm',
             phone: "919171677633",
-            email: 'support@designcollection.in',
+            email: 'support@scrapegenius.com',
             whatsapp: true,
             profile_img: "https://mcusercontent.com/5d140583052f4e46c9833ce88/images/17920786-befe-b79f-51ed-c545ea54702d.png"
         },
@@ -81,7 +81,7 @@ const ContactUs = () => {
             role: "Technical Support",
             gen: 'm',
             phone: "917067946921",
-            email: 'support@designcollection.in',
+            email: 'support@scrapegenius.com',
             whatsapp: true,
             profile_img: "https://mcusercontent.com/5d140583052f4e46c9833ce88/images/c7dda43c-a9d6-1e56-68e7-70f5947ef73e.png"
         },
@@ -305,10 +305,10 @@ const ContactUs = () => {
                             For any queries, questions, customization requests, or support needs, please feel free to contact us at{" "}
                             <Link
                                 target="_blank"
-                                href={`mailto:support@designcollection.in`}
+                                href={`mailto:support@scrapegenius.com`}
                                 className="text-blue-500 underline"
                             >
-                                support@designcollection.in
+                                support@scrapegenius.com
                             </Link>{" "}<br></br>
                             We are dedicated to providing you with prompt and effective assistance, ensuring your complete satisfaction with our services.
                         </p>
@@ -318,10 +318,10 @@ const ContactUs = () => {
                             Email: 
                             <Link
                                 target="_blank"
-                                href={`mailto:support@designcollection.in`}
+                                href={`mailto:support@scrapegenius.com`}
                                 className="text-blue-500 hover:underline"
                                 >{' '}
-                                support@designcollection.in
+                                support@scrapegenius.com
                             </Link> <br />
                             Tel: 
                             <Link href={`tel:${resellerContactInfo.phone}`} className="text-blue-500 hover:underline">

@@ -142,7 +142,7 @@ const PolicyContentData = () => {
         </li>,
         <li>
           <b>Delivery Issues: </b>
-          If you do not receive your purchased product or experience any delay, please contact our support team at <a className="text-blue-500 hover:underline hover:font-bold hover:italic" href={`mailto:support@designcollection.in`}>support@designcollection.in</a> We will resolve the issue promptly.
+          If you do not receive your purchased product or experience any delay, please contact our support team at <a className="text-blue-500 hover:underline hover:font-bold hover:italic" href={`mailto:support@scrapegenius.com`}>support@scrapegenius.com</a> We will resolve the issue promptly.
         </li>,
         <li>
           <b>Changes to Delivery: </b>
