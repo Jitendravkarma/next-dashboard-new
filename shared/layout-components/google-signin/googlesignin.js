@@ -2,12 +2,21 @@
 import { googleSignIn, setAuthToken } from "@/shared/apis/api";
 import { useUserContext } from "@/shared/userContext/userContext";
 import { useRouter } from "next/navigation";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Snackbar from "../dashboard/SnackBar";
+import PhoneGate from "../public-comp/PhoneGate";
 
 const GoogleSignIn = () => {
   const { handleSignIn, handleSignOut, openSnack, snackMessage, openSnackBar, handleSnackMessage, resellerContactInfo } = useUserContext()
   const navigate = useRouter();
+  const [phoneSession, setPhoneSession] = useState(null); // signed in, mobile number still to be verified
+
+  const finishSignIn = (session) => {
+    setAuthToken(session.access_token);
+    handleSignIn(session.user, session.user.verified);
+    navigate.push("/downloads");
+  };
+
   useEffect(() => {
     // Load the Google Identity Services script
     const script = document.createElement("script");
@@ -25,14 +34,14 @@ const GoogleSignIn = () => {
         const token = { googletoken: idToken, ParentEmail: "support@designcollection.in" };
         try {
           const tokenResponse = await googleSignIn(token);
-          if (tokenResponse) {
-            setAuthToken(tokenResponse.access_token);
-            handleSignIn(tokenResponse.user, tokenResponse.user.verified);
-            navigate.push("/downloads");
+          if (tokenResponse?.phoneRequired) {
+            setPhoneSession(tokenResponse);
+          } else if (tokenResponse) {
+            finishSignIn(tokenResponse);
           }
         } catch (error) {
           openSnackBar();
-          handleSnackMessage("Something went wrong please try again after sometime!", "white", "text-danger")
+          handleSnackMessage(error.response?.data?.errors?.email || "Something went wrong please try again after sometime!", "white", "text-danger")
         }
       }
     };
@@ -47,6 +56,10 @@ const GoogleSignIn = () => {
       {
         openSnack &&
         <Snackbar content={snackMessage} isOpen={openSnack}/>
+      }
+      {
+        phoneSession &&
+        <PhoneGate session={phoneSession} onDone={finishSignIn} onCancel={() => setPhoneSession(null)} />
       }
       <div className="mt-6 mb-3">
         <div

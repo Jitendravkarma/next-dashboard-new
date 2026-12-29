@@ -5,17 +5,16 @@ import { useUserContext } from "@/shared/userContext/userContext";
 import Link from "next/link";
 import Snackbar from "@/shared/layout-components/dashboard/SnackBar";
 import GoogleSignIn from "../google-signin/googlesignin";
-import axios from "axios";
+import OtpBox, { useOtpConfig } from "./OtpBox";
 
 const SignUpForm = () => {
     const refElement = useRef()
 	const { openSnack, snackMessage, openSnackBar, handleSnackMessage, resellerContactInfo } = useUserContext()
-    const [ otpId, setOtpId ] = useState(false);
-    const [ otpSending, setOtpSending ] = useState(false);
-    const [ otpMsg, setOtpMsg ] = useState(false);
+    const otpConfig = useOtpConfig()
+    const otp = useRef({ verified: false })
 	const [ onSuccess, setOnSuccess ] = useState(false)
 	const [ loading, setLoading ] = useState(false)
-	const [ formData, setFormData ] = useState({name:"", email: "", phone: "", password: "", confirmPassword: "", rememberMe: false, otp: '', otp_verified: false})
+	const [ formData, setFormData ] = useState({name:"", email: "", password: "", confirmPassword: "", rememberMe: false})
 	const [ errors, setErrors ] = useState({name:"", email: "", password: "", confirmPassword: "", rememberMe: false})
 	const [ togglePass, setTogglePass ] = useState({ password: false, confirmPassword: false})
 
@@ -44,43 +43,25 @@ const SignUpForm = () => {
         }
     }
 
-    const verifyOtp = ()=>{
-        setOtpMsg('');
-        if(formData.otp){
-            const fetchLocalPin = localStorage.getItem('random');
-            if(fetchLocalPin) {
-                const sliceOtp = Number(fetchLocalPin.slice(4, -4)) - (1050 + 325);
-                if(sliceOtp === Number(formData.otp)) {
-                    setFormData(cur=>({...cur, otp_verified: true}));
-                    setOtpMsg(`OTP verified successfully!`);
-                    localStorage.removeItem('random');
-                }
-                else {
-                    setOtpMsg(`Invalid OTP`);
-                }
-            }
-        }
-        else {
-            setOtpMsg(`Enter OTP`);
-        }
-    }
-
 	const togglePassword = (name)=>{
 		setTogglePass({...togglePass, [name]: !togglePass[name]})
 	}
 
 	const handleSubmit = async (e)=>{
 		e.preventDefault()
-        setOtpMsg('');
 		if(formData.name && formData.email && formData.password && formData.confirmPassword){
 			if(formData.password !== formData.confirmPassword){
                 setErrors({...errors, confirmPassword: `Passwords do not match!`})
             }
             else {
-                if(formData.rememberMe){
+                if(otpConfig?.enabled && !otp.current.verified){
+                    openSnackBar();
+                    handleSnackMessage("Please verify your mobile number with the OTP.", "white", "text-danger")
+                }
+                else if(formData.rememberMe){
                     setLoading(true)
                     try {
-                        await signUp({...formData, ParentEmail: "support@designcollection.in"})
+                        await signUp({...formData, ...otp.current, ParentEmail: "support@designcollection.in"})
                         try {
                             const response = await login(formData);
                             const userData = response.user;
@@ -93,12 +74,16 @@ const SignUpForm = () => {
                         }
                         setOnSuccess(true)
                     } catch (error) {
-                        const err = error.response.data.errors.email;
-                        const lenErr = error.response.data.errors.password;
+                        const err = error.response?.data?.errors?.email;
+                        const lenErr = error.response?.data?.errors?.password;
+                        const otpErr = error.response?.data?.errors?.otp;
                         openSnackBar();
                         if(err === "email is allready registered"){
                             handleSnackMessage("email is already registered.", "white", "text-danger")
                             refElement.current.focus()
+                        }
+                        if(otpErr || (err && err !== "email is allready registered")){
+                            handleSnackMessage(otpErr || err, "white", "text-danger")
                         }
                         if(lenErr){
                             handleSnackMessage("Password length must be between 8 and 50 characters!", "white", "text-danger")
@@ -115,45 +100,15 @@ const SignUpForm = () => {
 		}
 	}
 
-    const handleOTP = async (resend = false)=>{
-        if(!formData.phone) {
-            alert(`Missing phone number`)
-            return;
-        };
-        try {
-            setOtpMsg('');
-            setOtpSending(true);
-            let otpStatus = await axios.post('/api/otp/request', {
-                "customer_name": formData.name,
-                "customer_mobile": formData.phone,
-                "country_code": "91",
-                "customer_city": "",
-                "country_name": "india",
-                "otp": false,
-                "resend": false
-            }, {
-                headers: {
-                    "Content-Type": "application/json"
-                }
-            });
-            const obj = otpStatus.data;
-            localStorage.setItem('random', obj.otp_id);
-            setOtpId(obj.otp_id);
-            openSnackBar();
-            handleSnackMessage(`OTP sent successfully on ${obj.message}!`, "green-500", "text-white");
-        } catch (error) {
-            console.log(error);
+    const canSendOtp = ()=>{
+        if(!formData.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email) || formData.password.length < 8) {
+            return "Please fill in your name, email and password first."
         }
-        setOtpSending(false);
+        return ""
     }
 
-    useEffect(()=>{
-        const fetchOtpId = localStorage.getItem('random');
-        if(fetchOtpId) setOtpId(fetchOtpId);
-    }, []);
-
   return (
-    <div className="w-full h-screen flex justify-center items-center">
+    <div className="w-full min-h-screen flex justify-center items-center">
         {
             openSnack &&
             <Snackbar content={snackMessage} isOpen={openSnack}/>
@@ -226,39 +181,6 @@ const SignUpForm = () => {
                                             required />
                                     </div>                                
                                 </div>
-                                {/* <div>
-                                    <label className="block text-sm mb-2 dark:text-white">Phone Number</label>
-                                    <div className="relative flex justify-between items-center">
-                                        <input type="phone" ref={refElement} name="phone" onChange={handleChange} placeholder="Enter your phone" value={formData.phone}
-                                        className="py-2 px-3 block w-full border-gray-200 rounded-sm text-sm focus:border-primary focus:ring-primary dark:bg-bgdark dark:border-white/10 dark:text-white/70"
-                                        required />
-
-                                        {
-                                            formData.phone &&
-                                            <div className="w-28 text-end">
-                                                <button type="button" disabled={otpSending} className="text-blue-500 hover:text-blue-700 hover:underline" onClick={()=>handleOTP(false)}>{otpSending ? 'Sending...' : otpId ? 'Re-Send' : 'Send OTP'}</button>
-                                            </div>
-                                        }
-                                    </div> 
-                                    {
-                                        otpMsg &&
-                                        <spna className={`${otpMsg.includes(`successfully`) ? 'text-green-500 italic' : 'text-red-500'} text-xs font-bold`}>{otpMsg}</spna>
-                                    }
-                                </div> */}
-                                {
-                                    (otpId && !formData.otp_verified && formData.phone) &&
-                                    <div>
-                                        <label className="block text-sm mb-2 dark:text-white">Enter OTP</label>
-                                        <div className="relative flex justify-between items-center">
-                                            <input type="text" ref={refElement} name="otp" onChange={handleChange} placeholder="4 Digits OTP" value={formData.otp}
-                                            className="py-2 px-3 block w-full border-gray-200 rounded-sm text-sm focus:border-primary focus:ring-primary dark:bg-bgdark dark:border-white/10 dark:text-white/70" maxLength={4} inputMode="numeric" pattern="[0-9]*" required />
-
-                                            <div className="w-28 text-end">
-                                                <button type="button" className="text-blue-500 hover:text-blue-700 hover:underline" onClick={verifyOtp}>Verify OTP</button>
-                                            </div>
-                                        </div>                                
-                                    </div>
-                                }
                                 <div>
                                     <label htmlFor="password" className="block text-sm mb-2 dark:text-white">Password</label>
                                     <div className="relative">
@@ -300,6 +222,10 @@ const SignUpForm = () => {
                                         <p className="text-red-500 text-xs mt-1">{errors.confirmPassword}</p>
                                     }
                                 </div>
+                                {
+                                    otpConfig?.enabled &&
+                                    <OtpBox widget={otpConfig} canSend={canSendOtp} onChange={(value)=>{ otp.current = value }} />
+                                }
                                 <div className="flex gap-2 items-center">
                                     <div className="flex">
                                         <input id="remember-me" name="rememberMe" type="checkbox" onChange={handleChange}

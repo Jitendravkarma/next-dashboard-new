@@ -3,6 +3,8 @@ import React, { useState } from 'react'
 import { login, setAuthToken, verificationLink } from "@/shared/apis/api";
 import { useUserContext } from "@/shared/userContext/userContext";
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import PhoneGate from './PhoneGate';
 import Snackbar from '../dashboard/SnackBar';
 import { UserAgreement } from '../dashboard/AlertBox';
 
@@ -12,6 +14,19 @@ const SignInForm = () => {
     const [ isSending, setIsSending ] = useState(false)
     const [ isError, setIsError ] = useState({ status:false, email: "" })
     const [ loginData, setLoginData ] = useState({email: "", password: ""})
+
+    const [ phoneSession, setPhoneSession ] = useState(null) // signed in, mobile number still to be verified
+    const router = useRouter()
+
+    const finishSignIn = (response)=>{
+        const licences = JSON.parse(localStorage.getItem("licences"))
+        if(licences && licences[0].email.toLowerCase() !== response.user.email.toLowerCase()){
+            localStorage.removeItem("licences")
+        }
+        setAuthToken(response.access_token);
+        handleSignIn(response.user, response.user.verified);
+        setLoginData({email: "", password: ""})
+    }
 
     const handleChange = (e)=>{
         const name = e.target.name
@@ -29,16 +44,13 @@ const SignInForm = () => {
                 const response = await login(loginData);
                 const userData = response.user;
                 if(userData.verified){
-                    const licences = JSON.parse(localStorage.getItem("licences"))
-                    if(licences && licences[0].email.toLowerCase() !== loginData.email.toLowerCase()){
-                        localStorage.removeItem("licences")
+                    if(response.phoneRequired){
+                        setPhoneSession(response)
                     }
-                    setAuthToken(response.access_token);
-                    handleSignIn(userData, userData.verified);
-                    // navigate.push("//")
-                    // e.reset()
-                    window.open('/downloads', '_blank');
-                    setLoginData({email: "", password: ""})
+                    else {
+                        finishSignIn(response)
+                        window.open('/downloads', '_blank');
+                    }
                 }
                 else {
                     openSnackBar();
@@ -83,6 +95,10 @@ const SignInForm = () => {
         {
             openSnack &&
             <Snackbar content={snackMessage} isOpen={openSnack}/>
+        }
+        {
+            phoneSession &&
+            <PhoneGate session={phoneSession} onDone={(session)=>{ finishSignIn(session); router.push('/downloads') }} onCancel={()=>setPhoneSession(null)} />
         }
         <form onSubmit={handleSubmit} className="grid gap-y-4">
             <div>

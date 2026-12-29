@@ -54,7 +54,7 @@ export function handleLogout() {
 
 export const login = async (userData) => {
   try {
-    const response = await api.post('/login', userData);
+    const response = await axios.post('/api/otp/request/', { ...userData, action: 'login' });
     return response.data.data; // Assuming the API returns the user data and a token
   } catch (error) {
     throw error;
@@ -64,7 +64,7 @@ export const login = async (userData) => {
 
 export const googleSignIn = async (token) => {
   try {
-    const response = await api.post('/signuploginwithgoogle', token);
+    const response = await axios.post('/api/otp/request/', { ...token, action: 'google' });
     return response.data.data; // Assuming the API returns the user data and a token
   } catch (error) {
     throw error;
@@ -148,11 +148,16 @@ export const forgetPhaseLast = async (userData) => {
 };
 export const signUp = async (userData) => {
   try {
-    const response = await api.post('/signup', userData);
+    const response = await axios.post('/api/otp/request/', { ...userData, action: 'signup' });
     return response.data.data; // Assuming the API returns the user data and a token
   } catch (error) {
     throw error;
   }
+};
+
+export const savePhone = async (details) => {
+  const response = await axios.post('/api/otp/request/', { ...details, action: 'save-phone' });
+  return response.data.data;
 };
 
 // Function to get the authentication token from cookies

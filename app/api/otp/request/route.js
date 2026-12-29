@@ -1,122 +1,89 @@
+/* Sign up / sign in with mobile OTP (same behaviour as the nextjs-website signup).
+   GET  -> widget settings for the browser
+   POST -> { action: "signup" | "login" | "google" | "save-phone", ... } */
 import { NextResponse } from "next/server";
-import { randomInt } from "crypto";
+import {
+  otpEnabled, widgetConfig, apiCall, checkOtp, forgetNumber, apiPhone,
+  addPendingPhone, applyPendingPhone, savePhone, allow,
+} from "@/shared/apis/otp-server";
 
 export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
-const MSG91_URL = "https://api.msg91.com/api/v5/otp";
+/* errors use the backend's shape, so the forms read them the same way as before */
+const fail = (errors, status = 400) => NextResponse.json({ errors }, { status });
+const ok = (data) => NextResponse.json({ data });
+const passOn = (r) => fail(r.net ? { email: "Something went wrong. Please try again after some time." } : r.errors, r.status >= 400 ? r.status : 502);
 
-// function getUserIp(request) {
-//   const forwarded = request.headers.get("x-forwarded-for");
-//   if (forwarded) {
-//     const ip = forwarded.split(",")[0].trim();
-//     if (ip) return ip;
-//   }
-//   const realIp = request.headers.get("x-real-ip");
-//   if (realIp) return realIp.trim();
-//   return "unknown";
-// }
+const parentEmail = (body) => process.env.PARENT_EMAIL || String(body.ParentEmail || "");
+
+export async function GET() {
+  return NextResponse.json(otpEnabled() ? { enabled: true, ...widgetConfig() } : { enabled: false });
+}
+
+/** Adds the verified number waiting from sign up, and says whether a number still has to be verified */
+async function finishLogin(data) {
+  const { user, access_token: token } = data;
+  const hadPending = await applyPendingPhone(user.email || "", token, user);
+  return ok({ ...data, phoneRequired: !hadPending && otpEnabled() && !String(user.phone || "").trim() });
+}
+
+async function login(body) {
+  const r = await apiCall("POST", "login", { email: body.email, password: body.password });
+  if (!r.ok || !r.data?.user || !r.data?.access_token) return passOn(r);
+  return r.data.user.verified ? finishLogin(r.data) : ok(r.data);
+}
+
+async function google(body) {
+  const r = await apiCall("POST", "signuploginwithgoogle", { googletoken: body.googletoken, ParentEmail: parentEmail(body) });
+  const { user, access_token: token } = r.data || {};
+  if (!r.ok || !user || !token) return passOn(r);
+  if (!user.verified) { // send the verification mail
+    await apiCall("POST", "verification", { email: user.email || "" }, token);
+    return fail({ email: "A mail has been sent to verify (it may be in spam). Please verify." }, 403);
+  }
+  return finishLogin(r.data);
+}
+
+async function signup(body, request) {
+  let phone = null;
+  if (otpEnabled()) { // the OTP token is checked with MSG91 before the account is created
+    const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
+    if (!allow(`signup|${ip}`, 12)) return fail({ otp: "Too many attempts. Please wait a few minutes and try again." }, 429);
+    const o = await checkOtp(body);
+    if (o.error) return fail({ otp: o.error });
+    phone = o.phone;
+  }
+  const { name, email, password, confirmPassword } = body;
+  const r = await apiCall("POST", "signup/", {
+    name, email, phone: "", password, confirmPassword, rememberMe: true, otp: "", otp_verified: false, ParentEmail: parentEmail(body),
+  });
+  if (!r.ok) return passOn(r);
+  if (phone) await addPendingPhone(email, apiPhone(phone)); // the backend takes the number only after the e-mail is verified
+  forgetNumber();
+  return ok(r.data);
+}
+
+async function savePhoneNumber(body, request) {
+  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
+  if (!allow(`phone-save|${ip}`, 10)) return fail({ otp: "Too many attempts. Please wait a few minutes." }, 429);
+  const o = await checkOtp(body);
+  if (o.error) return fail({ otp: o.error });
+  const r = await savePhone(String(body.authToken || ""), apiPhone(o.phone), body);
+  if (r.status >= 200 && r.status < 300) { forgetNumber(); return ok({ saved: true }); }
+  return fail({ otp: "We could not save your number right now. Please try again." }, r.status === 401 ? 401 : 502);
+}
+
+const actions = { signup, login, google, "save-phone": savePhoneNumber };
 
 export async function POST(request) {
   try {
     const body = await request.json();
-
-    const {
-      customer_name,
-      customer_mobile,
-      customer_city,
-      country_name,
-      country_code,
-      otp,
-      resend = false,
-    } = body;
-
-    // Validate input
-    const mobile = String(customer_mobile || "").replace(/\D/g, "");
-    const code = String(country_code || "").replace(/\D/g, "");
-
-    if (!mobile || !code || mobile.length > 15 || code.length > 4) {
-      return NextResponse.json(
-        { status: false, message: "Valid mobile number and country code are required" },
-        { status: 400 }
-      );
-    }
-
-    const authkey = "269369AIilt1Kc05c9a1be5";
-    const template_id = "6799d7c2d6fc0540b5739de3";
-
-    if (!authkey || !template_id) {
-      return NextResponse.json(
-        { status: false, message: "MSG91 configuration is missing" },
-        { status: 500 }
-      );
-    }
-
-    // const userIp = getUserIp(request);
-
-    // if (userIp === "unknown") {
-    //   console.warn("Client IP unavailable; check your proxy configuration.");
-    // }
-
-    // Send or resend OTP through MSG91
-    const randomOtp = randomInt(10 ** (4 - 1), 10 ** 4);
-    const fullMobile = `${code}${mobile}`;
-    const url = new URL(
-      resend ? `${MSG91_URL}/retry` : MSG91_URL
-    );
-
-    url.searchParams.set("authkey", authkey);
-    url.searchParams.set("mobile", fullMobile);
-
-    if (!resend) {
-      url.searchParams.set("template_id", template_id);
-      url.searchParams.set("invisible", "1");
-      url.searchParams.set("otp", String(randomOtp));
-    }
-
-    const response = await fetch(url.toString(), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      cache: "no-store",
-      signal: AbortSignal.timeout(15000),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || data?.type !== "success") {
-      return NextResponse.json(
-        {
-          status: false,
-          message: data?.message || "Unable to send OTP",
-        },
-        { status: response.ok ? 400 : response.status }
-      );
-    }
-
-    function generateRandom4DigitNumber() {
-      return Math.floor(1000 + Math.random() * 9000);
-    }
-    const newOtp = randomOtp + 1050 + 325;
-    return NextResponse.json({
-      status: true,
-      message: `(+${code}) ${mobile}`,
-      customer: {
-        name: customer_name || "",
-        mobile,
-        country_code: code,
-        city: customer_city || "",
-        country: country_name || "",
-      },
-      action: resend ? "resend" : "send",
-      otp_id: `${generateRandom4DigitNumber()}${newOtp}${generateRandom4DigitNumber()}`
-    });
+    const run = Object.hasOwn(actions, body.action) ? actions[body.action] : null;
+    if (!run) return fail({ email: "Invalid request" });
+    return await run(body, request);
   } catch (error) {
-    console.error("OTP request error:", error);
-
-    return NextResponse.json(
-      { status: false, message: "Something went wrong" },
-      { status: 500 }
-    );
+    console.error("auth request error:", error.message);
+    return fail({ email: "Something went wrong. Please try again after some time." }, 500);
   }
 }
