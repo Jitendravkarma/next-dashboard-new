@@ -10,14 +10,14 @@ const cfg = () => ({
   widgetId: process.env.MSG91_WIDGET_ID || "366c69676149343032313636",
   tokenAuth: process.env.MSG91_TOKEN_AUTH || "269369T9ch4ECa3YyN6b18ff89P1",
   authkey: process.env.MSG91_AUTHKEY || "269369AIilt1Kc05c9a1be5",
-  national: process.env.MSG91_PHONE_FORMAT || "full" === "national",
+  national: process.env.MSG91_PHONE_FORMAT === "national",
 });
 export const otpEnabled = () => { const c = cfg(); return !!(c.widgetId && c.tokenAuth && c.authkey); };
 /** Public widget settings for the browser (never the authkey) */
 export const widgetConfig = () => { const c = cfg(); return { widgetId: c.widgetId, tokenAuth: c.tokenAuth }; };
 
 /* ---------- backend API ---------- */
-const API = ("https://api.scrapegenius.com/api/v22/").replace(/\/?$/, "/");
+const API = (process.env.AUTH_API || "https://api.scrapegenius.com/api/v22/").replace(/\/?$/, "/");
 
 export async function apiCall(method, apiPath, body = null, token = null) {
   const headers = { Accept: "application/json", "User-Agent": "Website-Client" };
@@ -80,7 +80,7 @@ async function verifyOtpToken(token, phone) {
     });
     res = { status: r.status, body: await r.json().catch(() => ({})) };
   } catch { return fail("We could not reach the verification service. Please try again in a moment."); }
-  if (res.status !== 200 || String(res.body.type || "").toLowerCase() !== "success") { console.error("msg91: verifyAccessToken refused", res.status); return fail(); }
+  if (res.status !== 200 || String(res.body.type || "").toLowerCase() !== "success") { console.error("msg91: verifyAccessToken refused", res.status, res.body.code, res.body.message); return fail(`Mobile verification failed: ${res.body.message || "please verify your mobile number again."}`); }
   let jwt = {};
   try { jwt = JSON.parse(Buffer.from(token.split(".")[1] || "", "base64url").toString("utf8")); } catch {}
   const found = [...numbersIn(res.body), ...numbersIn(jwt)];
@@ -92,7 +92,7 @@ async function verifyOtpToken(token, phone) {
 /* A verified number stays verified for 15 minutes (signed httpOnly cookie), so a failed form needs no new OTP */
 const COOKIE = "sg_otp";
 const KEEP_MS = 15 * 60 * 1000;
-const sign = (text) => crypto.createHmac("sha256", "4665841327cf143812bd0558ed65779244a33b3ab7d489dae96ae4a5ee3d1975" || cfg().authkey).update(text).digest("base64url");
+const sign = (text) => crypto.createHmac("sha256", process.env.SESSION_SECRET || cfg().authkey).update(text).digest("base64url");
 
 function rememberedNumber() {
   const [full, at, mac] = String(cookies().get(COOKIE)?.value || "").split(".");
