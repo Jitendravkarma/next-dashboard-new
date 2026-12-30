@@ -1,6 +1,6 @@
 "use client"
 import React, { useEffect, useRef, useState } from "react";
-import { login, saveProfile, signUp } from "@/shared/apis/api";
+import { signUp } from "@/shared/apis/api";
 import { useUserContext } from "@/shared/userContext/userContext";
 import Link from "next/link";
 import Snackbar from "@/shared/layout-components/dashboard/SnackBar";
@@ -62,16 +62,6 @@ const SignUpForm = () => {
                     setLoading(true)
                     try {
                         await signUp({...formData, ...otp.current, ParentEmail: "support@designcollection.in"})
-                        try {
-                            const response = await login(formData);
-                            const userData = response.user;
-                            console.log(userData);
-                            console.log(response.access_token);
-                            const saveOnDb = await saveProfile({ ...formData, country: 'india' }, response.access_token);
-                            console.log(saveOnDb);
-                        } catch (error) {
-                            console.log(error)
-                        }
                         setOnSuccess(true)
                     } catch (error) {
                         const err = error.response?.data?.errors?.email;

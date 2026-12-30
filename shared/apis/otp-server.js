@@ -148,6 +148,7 @@ export async function applyPendingPhone(email, token, user = {}) {
   if (!entry?.phone || !token) return false;
   const r = await savePhone(token, entry.phone, user);
   const saved = r.status >= 200 && r.status < 300;
+  console.log("phone save: at sign in", r.status, JSON.stringify(r.errors));
   await update((d) => {
     const k = keyOf(email);
     if (saved || (d[k]?.tries || 0) + 1 >= MAX_TRIES) delete d[k]; else if (d[k]) d[k].tries += 1;

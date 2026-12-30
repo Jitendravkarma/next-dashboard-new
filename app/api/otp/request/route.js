@@ -55,13 +55,29 @@ async function signup(body, request) {
     phone = o.phone;
   }
   const { name, email, password, confirmPassword } = body;
-  const r = await apiCall("POST", "signup", {
-    name, email, phone: "", password, confirmPassword, rememberMe: true, otp: "", otp_verified: false, ParentEmail: parentEmail(body),
+  const number = phone ? apiPhone(phone) : "";
+  const create = (withPhone) => apiCall("POST", "signup", {
+    name, email, phone: withPhone ? number : "", password, confirmPassword, rememberMe: true, otp: "", otp_verified: withPhone, ParentEmail: parentEmail(body),
   });
+  let r = await create(!!number);
+  // if the backend refuses the request only because of the number, create the account without it
+  if (number && !r.ok && !r.net && r.status < 500 && !r.errors.email && !r.errors.password) {
+    console.error("signup with phone refused:", r.status, JSON.stringify(r.errors));
+    r = await create(false);
+  }
   if (!r.ok) return passOn(r);
-  if (phone) await addPendingPhone(email, apiPhone(phone)); // the backend takes the number only after the e-mail is verified
+  if (number) await addPendingPhone(email, number); // backup: saved again at the first sign in
+  await saveProfileAfterSignup({ name, email, password }, number);
   forgetNumber();
   return ok(r.data);
+}
+
+/** Saves name, country and the verified number right after the account is created */
+async function saveProfileAfterSignup({ name, email, password }, phone) {
+  const l = await apiCall("POST", "login", { email, password });
+  if (!l.ok || !l.data?.access_token) { console.error("phone save: login after signup failed", l.status); return; }
+  const r = await apiCall("POST", "restricted/update_profile_details", { name, email, phone, country: "india" }, l.data.access_token);
+  console.log("phone save: after signup", r.status, JSON.stringify(r.errors));
 }
 
 async function savePhoneNumber(body, request) {
