@@ -1,6 +1,6 @@
 "use client"
-/* Shown after a Google sign in of an account without a mobile number: the user is signed in only after the
-   number is verified with OTP (same as verify-phone.php on the PHP website). */
+/* Shown after a sign in (Google or password) of an account without a mobile number: the user is signed in only
+   after the number is verified with OTP. */
 import React, { useRef, useState } from "react";
 import { savePhone } from "@/shared/apis/api";
 import OtpBox, { useOtpConfig } from "./OtpBox";

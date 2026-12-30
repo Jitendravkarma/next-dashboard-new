@@ -163,6 +163,13 @@ async function restart() {
 }
 
 /* ---------- sign in ---------- */
+/** Saves a number waiting from sign up; an account that still has no phone must verify one before continuing */
+async function finishLogin(data) {
+  const { user, access_token: token } = data;
+  const hadPending = await applyPendingPhone(user.email || "", token, user);
+  return ok({ ...data, phoneRequired: !hadPending && otpEnabled() && !String(user.phone || "").trim() });
+}
+
 async function login(body, request) {
   // at most 8 failed attempts per e-mail+IP and 40 per IP in 15 minutes
   const ip = clientIp(request);
@@ -181,8 +188,7 @@ async function login(body, request) {
     return ok({ user: { email: user.email, verified: false } });
   }
   clearHits(userKey);
-  await applyPendingPhone(user.email || "", token, user); // verified mobile from sign up, if one is waiting
-  return ok(r.data);
+  return finishLogin(r.data);
 }
 
 async function googleTokenValid(idToken) {
@@ -202,9 +208,7 @@ async function google(body) {
     await apiCall("POST", "verification", { email: user.email || "" }, token);
     return fail({ email: VERIFY_MAIL }, 403);
   }
-  // Google accounts have no mobile number: verify one with OTP before continuing
-  const hadPending = await applyPendingPhone(user.email || "", token, user);
-  return ok({ ...r.data, phoneRequired: !hadPending && otpEnabled() && !String(user.phone || "").trim() });
+  return finishLogin(r.data);
 }
 
 async function savePhoneNumber(body, request) {
