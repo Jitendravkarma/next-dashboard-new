@@ -49,7 +49,7 @@ export function parsePhone(cc, number) {
   return { cc: c, number: n, full: c + n };
 }
 /** The number in the format the backend API stores */
-export const apiPhone = (p) => (cfg().national ? p.number : p.full);
+export const apiPhone = (p) => (cfg().national ? p.number : `+${p.full}`);
 
 /** every number-like value (10-15 digits) in an object, e.g. the verified mobile in the token payload */
 const numbersIn = (v, out = []) => {
@@ -148,9 +148,22 @@ function update(change) {
 
 export const addPendingPhone = (email, phone) => update((d) => { d[keyOf(email)] = { phone, at: Date.now(), tries: 0 }; });
 
-/** Saves a phone number on the account (country/address are sent back unchanged so they are not erased) */
-export const savePhone = (token, phone, user = {}) =>
-  apiCall("POST", "restricted/update_profile_details", { phone, country: user.country || "", address: user.address || "" }, token);
+export const removePendingPhone = (email) => update((d) => { delete d[keyOf(email)]; });
+
+/** Saves a phone number on the account. Sends the full profile body the API uses; the other fields keep the
+    account's current values so they are not erased. */
+export const savePhone = (token, phone, user = {}) => {
+  const keep = (v) => String(v ?? "");
+  return apiCall("POST", "restricted/update_profile_details", {
+    phone: phone.startsWith("+") || cfg().national ? phone : `+${phone}`, // numbers already waiting in the file have no "+"
+    country: keep(user.country) || "india",
+    address: keep(user.address),
+    reseller_phone: keep(user.reseller_phone),
+    reseller_email: keep(user.reseller_email),
+    company_name: keep(user.company_name),
+    company_registered_year: keep(user.company_registered_year),
+  }, token);
+};
 
 /** Saves the waiting number for this e-mail, if any. Returns true when saved. */
 export async function applyPendingPhone(email, token, user = {}) {

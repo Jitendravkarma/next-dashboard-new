@@ -21,7 +21,7 @@ const PhoneGate = ({ session, onDone, onCancel }) => {
         setError("")
         setLoading(true)
         try {
-            await savePhone({ ...otp.current, authToken: session.access_token, country: session.user.country, address: session.user.address })
+            await savePhone({ ...otp.current, authToken: session.access_token, user: session.user })
             onDone(session)
         } catch (err) {
             if(err.response?.status === 401) onCancel()

@@ -4,7 +4,7 @@
    POST -> { action: "signup" | "signup-resend" | "signup-complete" | "signup-restart" | "login" | "google" | "save-phone", ... } */
 import { NextResponse } from "next/server";
 import {
-  otpEnabled, widgetConfig, apiCall, checkOtp, apiPhone, addPendingPhone, applyPendingPhone, savePhone,
+  otpEnabled, widgetConfig, apiCall, checkOtp, apiPhone, addPendingPhone, applyPendingPhone, removePendingPhone, savePhone,
   setSignupPending, getSignupPending, clearSignupPending, allow, tooMany, hit, clearHits,
 } from "@/shared/apis/otp-server";
 
@@ -140,8 +140,12 @@ const complete = step(async (p) => {
 
   let saved = true;
   if (p.phone) {
-    await addPendingPhone(p.email, p.phone);
-    saved = await applyPendingPhone(p.email, l.token, l.user); // if this fails, the next sign in tries again
+    await addPendingPhone(p.email, p.phone); // if saving fails now, the next sign in tries again
+    // the number comes from the sign up cookie, so it is sent even if the pending file could not be written
+    const r = await savePhone(l.token, p.phone, l.user);
+    saved = !!String((await signupLogin(p)).user.phone || "").trim(); // read back: is it really on the account?
+    console.log("phone save: complete sign up", r.status, JSON.stringify(r.data ?? r.errors), "on account:", saved);
+    if (saved) await removePendingPhone(p.email);
   }
   clearSignupPending();
   return ok({
@@ -208,7 +212,7 @@ async function savePhoneNumber(body, request) {
   if (!body.authToken) return fail({ otp: "Please sign in again." }, 401);
   const o = await checkOtp(body);
   if (o.error) return fail({ otp: o.error });
-  const r = await savePhone(String(body.authToken), apiPhone(o.phone), body);
+  const r = await savePhone(String(body.authToken), apiPhone(o.phone), body.user || {});
   console.log("phone save: after google sign in", r.status, JSON.stringify(r.errors));
   if (r.status >= 200 && r.status < 300) return ok({ saved: true });
   if (r.status === 401) return fail({ otp: "Your session has expired. Please sign in again." }, 401);
