@@ -78,6 +78,7 @@ const SignUpForm = () => {
                         const lenErr = error.response?.data?.errors?.password;
                         const otpErr = error.response?.data?.errors?.otp;
                         openSnackBar();
+                        handleSnackMessage("Could not create your account. Please try again.", "white", "text-danger")
                         if(err === "email is allready registered"){
                             handleSnackMessage("email is already registered.", "white", "text-danger")
                             refElement.current.focus()

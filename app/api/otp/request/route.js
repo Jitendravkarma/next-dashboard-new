@@ -55,7 +55,7 @@ async function signup(body, request) {
     phone = o.phone;
   }
   const { name, email, password, confirmPassword } = body;
-  const r = await apiCall("POST", "signup/", {
+  const r = await apiCall("POST", "signup", {
     name, email, phone: "", password, confirmPassword, rememberMe: true, otp: "", otp_verified: false, ParentEmail: parentEmail(body),
   });
   if (!r.ok) return passOn(r);
