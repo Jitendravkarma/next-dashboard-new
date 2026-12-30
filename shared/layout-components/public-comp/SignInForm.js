@@ -3,8 +3,6 @@ import React, { useState } from 'react'
 import { login, setAuthToken, verificationLink } from "@/shared/apis/api";
 import { useUserContext } from "@/shared/userContext/userContext";
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import PhoneGate from './PhoneGate';
 import Snackbar from '../dashboard/SnackBar';
 import { UserAgreement } from '../dashboard/AlertBox';
 
@@ -14,9 +12,6 @@ const SignInForm = () => {
     const [ isSending, setIsSending ] = useState(false)
     const [ isError, setIsError ] = useState({ status:false, email: "" })
     const [ loginData, setLoginData ] = useState({email: "", password: ""})
-
-    const [ phoneSession, setPhoneSession ] = useState(null) // signed in, mobile number still to be verified
-    const router = useRouter()
 
     const finishSignIn = (response)=>{
         const licences = JSON.parse(localStorage.getItem("licences"))
@@ -44,17 +39,12 @@ const SignInForm = () => {
                 const response = await login(loginData);
                 const userData = response.user;
                 if(userData.verified){
-                    if(response.phoneRequired){
-                        setPhoneSession(response)
-                    }
-                    else {
-                        finishSignIn(response)
-                        window.open('/downloads', '_blank');
-                    }
+                    finishSignIn(response)
+                    window.open('/downloads', '_blank');
                 }
                 else {
                     openSnackBar();
-                    handleSnackMessage("Please verify your email before signing in. Check your inbox or spam folder.", "white", "text-danger")
+                    handleSnackMessage("A mail has been sent to verify (it may be in spam). Please verify.", "white", "text-danger")
                     setIsError({status: true, email: userData.email})
                 }
             } catch (error) {
@@ -95,10 +85,6 @@ const SignInForm = () => {
         {
             openSnack &&
             <Snackbar content={snackMessage} isOpen={openSnack}/>
-        }
-        {
-            phoneSession &&
-            <PhoneGate session={phoneSession} onDone={(session)=>{ finishSignIn(session); router.push('/downloads') }} onCancel={()=>setPhoneSession(null)} />
         }
         <form onSubmit={handleSubmit} className="grid gap-y-4">
             <div>

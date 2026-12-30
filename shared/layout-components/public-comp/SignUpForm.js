@@ -1,6 +1,7 @@
 "use client"
 import React, { useEffect, useRef, useState } from "react";
 import { signUp } from "@/shared/apis/api";
+import SignUpSteps from "./SignUpSteps";
 import { useUserContext } from "@/shared/userContext/userContext";
 import Link from "next/link";
 import Snackbar from "@/shared/layout-components/dashboard/SnackBar";
@@ -12,7 +13,10 @@ const SignUpForm = () => {
 	const { openSnack, snackMessage, openSnackBar, handleSnackMessage, resellerContactInfo } = useUserContext()
     const otpConfig = useOtpConfig()
     const otp = useRef({ verified: false })
-	const [ onSuccess, setOnSuccess ] = useState(false)
+	const [ created, setCreated ] = useState(null) // account waiting for steps 2 and 3: { email, hasPhone }
+    const [ restarted, setRestarted ] = useState(false)
+    const [ otpReset, setOtpReset ] = useState(0)
+    const pending = restarted ? null : created || otpConfig?.pending // survives a page refresh
 	const [ loading, setLoading ] = useState(false)
 	const [ formData, setFormData ] = useState({name:"", email: "", password: "", confirmPassword: "", rememberMe: false})
 	const [ errors, setErrors ] = useState({name:"", email: "", password: "", confirmPassword: "", rememberMe: false})
@@ -61,12 +65,14 @@ const SignUpForm = () => {
                 else if(formData.rememberMe){
                     setLoading(true)
                     try {
-                        await signUp({...formData, ...otp.current, ParentEmail: "support@designcollection.in"})
-                        setOnSuccess(true)
+                        const account = await signUp({...formData, ...otp.current, ParentEmail: "support@designcollection.in"})
+                        setRestarted(false)
+                        setCreated(account)
                     } catch (error) {
                         const err = error.response?.data?.errors?.email;
                         const lenErr = error.response?.data?.errors?.password;
                         const otpErr = error.response?.data?.errors?.otp;
+                        if(/mobile/i.test(otpErr || err || "")) setOtpReset((n) => n + 1)
                         openSnackBar();
                         handleSnackMessage("Could not create your account. Please try again.", "white", "text-danger")
                         if(err === "email is allready registered"){
@@ -105,36 +111,8 @@ const SignUpForm = () => {
             <Snackbar content={snackMessage} isOpen={openSnack}/>
         }
         {
-            onSuccess ? 
-            <main
-                id="content"
-                className="w-full max-w-md mx-auto px-8 py-20 bg-gradient-to-r from-indigo-100 via-purple-100 to-pink-100 rounded-xl shadow-lg transform transition-all duration-300 hover:scale-105 lg:shadow-none"
-            >
-                <div className="flex flex-col gap-6 justify-center items-center">
-                    <div className="relative">
-                    <i
-                        className="ri-checkbox-circle-fill text-8xl text-indigo-400 animate-bounce drop-shadow-md"
-                    ></i>
-                    <div
-                        className="absolute inset-0 bg-indigo-200 opacity-30 rounded-full animate-ping"
-                    ></div>
-                    </div>
-                    <h2
-                    className="text-4xl font-bold text-gray-700 drop-shadow-md animate-fade-in"
-                    >
-                        Sign Up Successful!
-                    </h2>
-                    <p className="text-lg text-gray-600 text-center animate-slide-in">
-                        Check your email for the confirmation mail. Check your <b>Inbox or Spam</b> folder.
-                    </p>
-                    <Link
-                        href={"/signin"}
-                        className={`w-full py-3 px-5 inline-flex justify-center items-center gap-3 rounded-md border border-transparent font-semibold bg-indigo-300 text-white hover:bg-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-200 focus:ring-offset-2 focus:ring-offset-indigo-50 transition-all text-lg transform hover:-translate-y-1`}
-                    >
-                        Sign In
-                    </Link>
-                </div>
-            </main>
+            pending ?
+            <SignUpSteps account={pending} onRestart={()=>{ setCreated(null); setRestarted(true) }} />
 
             :
             <main id="content" className="w-full max-w-md mx-auto p-6 shadow-[rgba(17,_17,_26,_0.1)_0px_0px_16px] lg:shadow-none">
@@ -215,7 +193,7 @@ const SignUpForm = () => {
                                 </div>
                                 {
                                     otpConfig?.enabled &&
-                                    <OtpBox widget={otpConfig} canSend={canSendOtp} onChange={(value)=>{ otp.current = value }} />
+                                    <OtpBox widget={otpConfig} resetSignal={otpReset} canSend={canSendOtp} onChange={(value)=>{ otp.current = value }} />
                                 }
                                 <div className="flex gap-2 items-center">
                                     <div className="flex">

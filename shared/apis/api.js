@@ -155,6 +155,12 @@ export const signUp = async (userData) => {
   }
 };
 
+/* sign up steps: action = 'resend' | 'complete' | 'restart' */
+export const signupStep = async (action) => {
+  const response = await axios.post('/api/otp/request/', { action: `signup-${action}` });
+  return response.data.data;
+};
+
 export const savePhone = async (details) => {
   const response = await axios.post('/api/otp/request/', { ...details, action: 'save-phone' });
   return response.data.data;

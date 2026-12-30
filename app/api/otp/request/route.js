@@ -1,14 +1,22 @@
-/* Sign up / sign in with mobile OTP (same behaviour as the nextjs-website signup).
-   GET  -> widget settings for the browser
-   POST -> { action: "signup" | "login" | "google" | "save-phone", ... } */
+/* Sign up / sign in with mobile OTP. Same flow as the PHP reseller website
+   (indexs.php, signupStep.php, logins.php, savePhone.php).
+   GET  -> widget settings for the browser + a sign up waiting at "verify your email"
+   POST -> { action: "signup" | "signup-resend" | "signup-complete" | "signup-restart" | "login" | "google" | "save-phone", ... } */
 import { NextResponse } from "next/server";
 import {
-  otpEnabled, widgetConfig, apiCall, checkOtp, forgetNumber, apiPhone,
-  addPendingPhone, applyPendingPhone, savePhone, allow,
+  otpEnabled, widgetConfig, apiCall, checkOtp, apiPhone, addPendingPhone, applyPendingPhone, savePhone,
+  setSignupPending, getSignupPending, clearSignupPending, allow, tooMany, hit, clearHits,
 } from "@/shared/apis/otp-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+const GOOGLE_CLIENT_ID = "814721069109-v5vk5ahio8guutc53ha8vsjkh36raa7d.apps.googleusercontent.com";
+const RESEND_WAIT = 60; // seconds between "Resend" clicks
+const RESEND_MAX = 5; // resends per sign up
+const LOGIN_WINDOW = 900000; // 15 minutes
+const VERIFY_MAIL = "A mail has been sent to verify (it may be in spam). Please verify.";
+const UNREACHABLE = "We could not reach the server. Please try again.";
 
 /* errors use the backend's shape, so the forms read them the same way as before */
 const fail = (errors, status = 400) => NextResponse.json({ errors }, { status });
@@ -16,84 +24,205 @@ const ok = (data) => NextResponse.json({ data });
 const passOn = (r) => fail(r.net ? { email: "Something went wrong. Please try again after some time." } : r.errors, r.status >= 400 ? r.status : 502);
 
 const parentEmail = (body) => process.env.PARENT_EMAIL || String(body.ParentEmail || "");
+const clientIp = (request) => (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
+const stepInfo = (p) => ({ email: p.email, hasPhone: !!p.phone });
+
+/** true when the request comes from a page of this website */
+function sameOrigin(request) {
+  const site = request.headers.get("sec-fetch-site");
+  if (site) return site === "same-origin" || site === "none";
+  const from = request.headers.get("origin") || request.headers.get("referer");
+  if (!from) return true;
+  try {
+    const host = new URL(from).host.toLowerCase();
+    return [request.headers.get("x-forwarded-host"), request.headers.get("host")].some((h) => String(h || "").toLowerCase() === host);
+  } catch { return false; }
+}
 
 export async function GET() {
-  return NextResponse.json(otpEnabled() ? { enabled: true, ...widgetConfig() } : { enabled: false });
+  const p = getSignupPending();
+  const pending = p ? stepInfo(p) : null;
+  return NextResponse.json(otpEnabled() ? { enabled: true, ...widgetConfig(), pending } : { enabled: false, pending });
 }
 
-/** Adds the verified number waiting from sign up, and says whether a number still has to be verified */
-async function finishLogin(data) {
-  const { user, access_token: token } = data;
-  const hadPending = await applyPendingPhone(user.email || "", token, user);
-  return ok({ ...data, phoneRequired: !hadPending && otpEnabled() && !String(user.phone || "").trim() });
+/* ---------- sign up ---------- */
+/** Signs in with the new account. Works before the e-mail is verified. */
+async function signupLogin({ email, password }) {
+  const r = await apiCall("POST", "login", { email, password, ParentEmail: "youremail@gmail.com" });
+  return { token: r.data?.access_token || "", verified: !!r.data?.user?.verified, status: r.status, user: r.data?.user || {} };
 }
 
-async function login(body) {
-  const r = await apiCall("POST", "login", { email: body.email, password: body.password });
-  if (!r.ok || !r.data?.user || !r.data?.access_token) return passOn(r);
-  return r.data.user.verified ? finishLogin(r.data) : ok(r.data);
-}
-
-async function google(body) {
-  const r = await apiCall("POST", "signuploginwithgoogle", { googletoken: body.googletoken, ParentEmail: parentEmail(body) });
-  const { user, access_token: token } = r.data || {};
-  if (!r.ok || !user || !token) return passOn(r);
-  if (!user.verified) { // send the verification mail
-    await apiCall("POST", "verification", { email: user.email || "" }, token);
-    return fail({ email: "A mail has been sent to verify (it may be in spam). Please verify." }, 403);
-  }
-  return finishLogin(r.data);
+/** Keeps the account for steps 2 and 3 (verify e-mail, complete) */
+function openStep({ email, password }, phone, token) {
+  const p = { email, password, phone, token: String(token || "").slice(0, 1500), at: Date.now() };
+  setSignupPending(p);
+  return ok(stepInfo(p));
 }
 
 async function signup(body, request) {
-  let phone = null;
+  if (!allow(`signup|${clientIp(request)}`, 12)) return fail({ otp: "Too many attempts. Please wait a few minutes and try again." }, 429);
+  const { name, email, password } = body;
+  if (String(password || "").length < 8) return fail({ password: "password length must be 8 or more" });
+
+  let number = "";
   if (otpEnabled()) { // the OTP token is checked with MSG91 before the account is created
-    const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
-    if (!allow(`signup|${ip}`, 12)) return fail({ otp: "Too many attempts. Please wait a few minutes and try again." }, 429);
     const o = await checkOtp(body);
     if (o.error) return fail({ otp: o.error });
-    phone = o.phone;
+    number = apiPhone(o.phone);
   }
-  const { name, email, password, confirmPassword } = body;
-  const number = phone ? apiPhone(phone) : "";
-  const create = (withPhone) => apiCall("POST", "signup", {
-    name, email, phone: withPhone ? number : "", password, confirmPassword, rememberMe: true, otp: "", otp_verified: withPhone, ParentEmail: parentEmail(body),
+
+  const r = await apiCall("POST", "signup", { name, email, password, ParentEmail: parentEmail(body) });
+  const { user, access_token: token } = r.data || {};
+  if (user) {
+    // the number waits until the e-mail is verified (step 3, or the first sign in)
+    if (number) {
+      await addPendingPhone(email, number);
+      if (user.verified && token) await applyPendingPhone(email, token, user);
+    }
+    return openStep({ email, password }, number, token);
+  }
+
+  // Already registered: if the password is right, this is the same person coming back
+  if (/alre?ady|registered|exist/i.test(String(r.errors.email || ""))) {
+    const again = await signupLogin({ email, password });
+    if (again.token && !again.verified) {
+      if (number) await addPendingPhone(email, number);
+      return openStep({ email, password }, number, again.token);
+    }
+    if (again.token) {
+      if (number) { await addPendingPhone(email, number); await applyPendingPhone(email, again.token, again.user); }
+      return fail({ email: "This email is already registered and verified. Please sign in." }, 409);
+    }
+    return fail({ email: "This email is already registered. Please sign in, or use Forgot password." }, 409);
+  }
+  return passOn(r);
+}
+
+/** Steps 2 and 3 work only for the sign up started in this browser */
+function step(handler) {
+  return async (body, request) => {
+    if (!allow(`signup-step|${clientIp(request)}`, 40)) return ok({ status: "error", message: "Too many requests. Please wait a few minutes." });
+    const p = getSignupPending();
+    if (!p) return ok({ status: "expired", message: "This sign-up page has expired. Please sign in; if your email is verified, your mobile number will be saved then." });
+    return handler(p);
+  };
+}
+
+/** Sends the verification e-mail again */
+const resend = step(async (p) => {
+  const wait = RESEND_WAIT - Math.floor((Date.now() - (p.resentAt || 0)) / 1000);
+  if (wait > 0) return ok({ status: "wait", wait, message: `Please wait ${wait} seconds before asking again.` });
+  if ((p.resends || 0) >= RESEND_MAX) return ok({ status: "error", message: "Too many resends. Please check your spam folder or contact us." });
+
+  let token = p.token;
+  let status = token ? (await apiCall("POST", "verification", { email: p.email }, token)).status : 401;
+  if (status === 401 || status === 403) { // old token: sign in for a fresh one and try once more
+    const l = await signupLogin(p);
+    if (l.verified) return ok({ status: "verified", message: "Your email is already verified. Click Complete sign up." });
+    if (l.token) { token = l.token.slice(0, 1500); status = (await apiCall("POST", "verification", { email: p.email }, l.token)).status; }
+  }
+  if (status < 200 || status >= 300) {
+    console.error("signup: resend verification", status);
+    return ok({ status: "error", message: status === 0 ? UNREACHABLE : "Could not send the email right now. Please try again in a minute." });
+  }
+  setSignupPending({ ...p, token, resentAt: Date.now(), resends: (p.resends || 0) + 1 });
+  return ok({ status: "sent", wait: RESEND_WAIT, message: `Verification email sent again to ${p.email}. Please check your inbox and spam folder.` });
+});
+
+/** Last step: the e-mail must be verified, then the mobile number is saved on the account */
+const complete = step(async (p) => {
+  const l = await signupLogin(p);
+  if (!l.token) {
+    console.error("signup: complete could not sign in", l.status);
+    return ok({ status: "error", message: l.status === 0 ? UNREACHABLE : "We could not finish your sign up right now. Please try again in a minute." });
+  }
+  if (!l.verified) return ok({ status: "not_verified", message: `Your email is not verified yet. Open the link we sent to ${p.email} (check spam too), then click Complete sign up again.` });
+
+  let saved = true;
+  if (p.phone) {
+    await addPendingPhone(p.email, p.phone);
+    saved = await applyPendingPhone(p.email, l.token, l.user); // if this fails, the next sign in tries again
+  }
+  clearSignupPending();
+  return ok({
+    status: "done",
+    message: saved
+      ? "Your email and mobile number are verified. Your account is ready. Please sign in."
+      : "Your email is verified and your account is ready. Your mobile number will be saved when you sign in.",
   });
-  let r = await create(!!number);
-  // if the backend refuses the request only because of the number, create the account without it
-  if (number && !r.ok && !r.net && r.status < 500 && !r.errors.email && !r.errors.password) {
-    console.error("signup with phone refused:", r.status, JSON.stringify(r.errors));
-    r = await create(false);
+});
+
+/** "Wrong email? Start a new sign up" */
+async function restart() {
+  clearSignupPending();
+  return ok({ status: "restarted" });
+}
+
+/* ---------- sign in ---------- */
+async function login(body, request) {
+  // at most 8 failed attempts per e-mail+IP and 40 per IP in 15 minutes
+  const ip = clientIp(request);
+  const userKey = `login|${ip}|${String(body.email || "").trim().toLowerCase()}`;
+  const ipKey = `login-ip|${ip}`;
+  if (tooMany(userKey, 8, LOGIN_WINDOW) || tooMany(ipKey, 40, LOGIN_WINDOW)) return fail({ email: "Too many sign-in attempts. Please wait 15 minutes and try again." }, 429);
+
+  const r = await apiCall("POST", "login", { email: body.email, password: body.password, ParentEmail: "youremail@gmail.com" });
+  const { user, access_token: token } = r.data || {};
+  if (!user) {
+    if (!r.net) { hit(userKey, LOGIN_WINDOW); hit(ipKey, LOGIN_WINDOW); }
+    return passOn(r);
   }
-  if (!r.ok) return passOn(r);
-  if (number) await addPendingPhone(email, number); // backup: saved again at the first sign in
-  await saveProfileAfterSignup({ name, email, password }, number);
-  forgetNumber();
+  if (!user.verified) { // send the verification mail; no session for an unverified account
+    await apiCall("POST", "verification", { email: user.email }, token);
+    return ok({ user: { email: user.email, verified: false } });
+  }
+  clearHits(userKey);
+  await applyPendingPhone(user.email || "", token, user); // verified mobile from sign up, if one is waiting
   return ok(r.data);
 }
 
-/** Saves name, country and the verified number right after the account is created */
-async function saveProfileAfterSignup({ name, email, password }, phone) {
-  const l = await apiCall("POST", "login", { email, password });
-  if (!l.ok || !l.data?.access_token) { console.error("phone save: login after signup failed", l.status); return; }
-  const r = await apiCall("POST", "restricted/update_profile_details", { name, email, phone, country: "india" }, l.data.access_token);
-  console.log("phone save: after signup", r.status, JSON.stringify(r.errors));
+async function googleTokenValid(idToken) {
+  try {
+    const r = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(idToken)}`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
+    const p = await r.json();
+    return r.ok && p.aud === GOOGLE_CLIENT_ID && Number(p.exp) >= Date.now() / 1000;
+  } catch { return false; }
+}
+
+async function google(body) {
+  if (!(await googleTokenValid(String(body.googletoken || "")))) return fail({ email: "Invalid or expired Google token" }, 401);
+  const r = await apiCall("POST", "signuploginwithgoogle", { googletoken: body.googletoken, ParentEmail: parentEmail(body) });
+  const { user, access_token: token } = r.data || {};
+  if (!user || !token) return passOn(r);
+  if (!user.verified) {
+    await apiCall("POST", "verification", { email: user.email || "" }, token);
+    return fail({ email: VERIFY_MAIL }, 403);
+  }
+  // Google accounts have no mobile number: verify one with OTP before continuing
+  const hadPending = await applyPendingPhone(user.email || "", token, user);
+  return ok({ ...r.data, phoneRequired: !hadPending && otpEnabled() && !String(user.phone || "").trim() });
 }
 
 async function savePhoneNumber(body, request) {
-  const ip = (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
-  if (!allow(`phone-save|${ip}`, 10)) return fail({ otp: "Too many attempts. Please wait a few minutes." }, 429);
+  if (!allow(`phone-save|${clientIp(request)}`, 10)) return fail({ otp: "Too many attempts. Please wait a few minutes." }, 429);
+  if (!body.authToken) return fail({ otp: "Please sign in again." }, 401);
   const o = await checkOtp(body);
   if (o.error) return fail({ otp: o.error });
-  const r = await savePhone(String(body.authToken || ""), apiPhone(o.phone), body);
-  if (r.status >= 200 && r.status < 300) { forgetNumber(); return ok({ saved: true }); }
-  return fail({ otp: "We could not save your number right now. Please try again." }, r.status === 401 ? 401 : 502);
+  const r = await savePhone(String(body.authToken), apiPhone(o.phone), body);
+  console.log("phone save: after google sign in", r.status, JSON.stringify(r.errors));
+  if (r.status >= 200 && r.status < 300) return ok({ saved: true });
+  if (r.status === 401) return fail({ otp: "Your session has expired. Please sign in again." }, 401);
+  return fail({ otp: "We could not save your number right now. Please try again." }, 502);
 }
 
-const actions = { signup, login, google, "save-phone": savePhoneNumber };
+const actions = {
+  signup, "signup-resend": resend, "signup-complete": complete, "signup-restart": restart,
+  login, google, "save-phone": savePhoneNumber,
+};
 
 export async function POST(request) {
   try {
+    if (!sameOrigin(request)) return fail({ email: "Request blocked." }, 403);
     const body = await request.json();
     const run = Object.hasOwn(actions, body.action) ? actions[body.action] : null;
     if (!run) return fail({ email: "Invalid request" });

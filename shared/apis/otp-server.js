@@ -89,31 +89,42 @@ async function verifyOtpToken(token, phone) {
   return { ok: true, error: "" };
 }
 
-/* A verified number stays verified for 15 minutes (signed httpOnly cookie), so a failed form needs no new OTP */
-const COOKIE = "sg_otp";
-const KEEP_MS = 15 * 60 * 1000;
-const sign = (text) => crypto.createHmac("sha256", process.env.SESSION_SECRET || cfg().authkey).update(text).digest("base64url");
-
-function rememberedNumber() {
-  const [full, at, mac] = String(cookies().get(COOKIE)?.value || "").split(".");
-  if (!mac || Date.now() - Number(at) > KEEP_MS) return "";
-  const expected = sign(`${full}.${at}`);
-  return mac.length === expected.length && crypto.timingSafeEqual(Buffer.from(mac), Buffer.from(expected)) ? full : "";
-}
-export const forgetNumber = () => cookies().set(COOKIE, "", { path: "/", maxAge: 0 });
-
-/** Checks the number and OTP token sent by a form -> { phone, error } */
+/** Checks the number and OTP token sent by a form -> { phone, error }. A token works once. */
 export async function checkOtp(body) {
   const phone = parsePhone(body.country_code, body.phone);
   if (!phone) return { phone: null, error: "Please enter a valid mobile number and verify it with the OTP." };
-  if (rememberedNumber() === phone.full) return { phone, error: "" };
   const r = await verifyOtpToken(String(body.otp_token || ""), phone);
-  if (!r.ok) return { phone: null, error: r.error };
-  const value = `${phone.full}.${Date.now()}`;
-  cookies().set(COOKIE, `${value}.${sign(value)}`, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: KEEP_MS / 1000 });
-  return { phone, error: "" };
+  return r.ok ? { phone, error: "" } : { phone: null, error: r.error };
 }
 
+/* ---------- sign up steps 2 (verify e-mail) and 3 (complete) ---------- */
+/* The new account's details wait for 24 hours in an encrypted httpOnly cookie (the PHP site uses its server session),
+   so the step survives a page refresh. The browser cannot read the cookie's contents. */
+const PENDING_COOKIE = "sg_signup";
+const PENDING_TTL = 86400;
+const cookieKey = () => crypto.createHash("sha256").update(`signup-pending|${process.env.SESSION_SECRET || cfg().authkey}`).digest();
+
+export function setSignupPending(p) {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", cookieKey(), iv);
+  const enc = Buffer.concat([c.update(JSON.stringify(p), "utf8"), c.final()]);
+  cookies().set(PENDING_COOKIE, Buffer.concat([iv, c.getAuthTag(), enc]).toString("base64url"), {
+    httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/",
+    maxAge: Math.max(1, PENDING_TTL - Math.floor((Date.now() - p.at) / 1000)),
+  });
+}
+
+export function getSignupPending() {
+  try {
+    const raw = Buffer.from(cookies().get(PENDING_COOKIE)?.value || "", "base64url");
+    const d = crypto.createDecipheriv("aes-256-gcm", cookieKey(), raw.subarray(0, 12));
+    d.setAuthTag(raw.subarray(12, 28));
+    const p = JSON.parse(Buffer.concat([d.update(raw.subarray(28)), d.final()]).toString("utf8"));
+    return Date.now() - p.at > PENDING_TTL * 1000 ? null : p;
+  } catch { return null; }
+}
+
+export const clearSignupPending = () => cookies().set(PENDING_COOKIE, "", { path: "/", maxAge: 0 });
 /* ---------- pending phones ---------- */
 /* The backend refuses a phone number until the e-mail is verified, so a number verified at sign up waits here
    (pending-phones.json in the project root) and is saved at the user's first sign in. */
@@ -158,13 +169,16 @@ export async function applyPendingPhone(email, token, user = {}) {
 
 /* ---------- rate limit ---------- */
 const hits = new Map();
+const recent = (key, windowMs) => (hits.get(key) || []).filter((t) => t > Date.now() - windowMs);
+export const tooMany = (key, max, windowMs) => recent(key, windowMs).length >= max;
+export function hit(key, windowMs) {
+  if (hits.size > 5000) hits.clear();
+  hits.set(key, [...recent(key, windowMs), Date.now()]);
+}
+export const clearHits = (key) => hits.delete(key);
 /** true = allowed (and counted), false = too many */
 export function allow(key, max = 5, windowMs = 600000) {
-  const now = Date.now();
-  const list = (hits.get(key) || []).filter((t) => t > now - windowMs);
-  if (list.length >= max) { hits.set(key, list); return false; }
-  list.push(now);
-  hits.set(key, list);
-  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some((t) => t > now - windowMs)) hits.delete(k);
+  if (tooMany(key, max, windowMs)) return false;
+  hit(key, windowMs);
   return true;
 }

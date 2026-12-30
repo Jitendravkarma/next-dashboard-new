@@ -40,7 +40,7 @@ function guarded(ok, bad, onTimeout) {
  * onChange({ country_code, phone, otp_token, verified }) is called whenever one of these changes.
  * canSend() may return an error text to stop the first OTP (e.g. name / e-mail not filled yet).
  */
-const OtpBox = ({ widget, onChange, canSend }) => {
+const OtpBox = ({ widget, onChange, canSend, resetSignal = 0 }) => {
     const state = useRef({ ready: false, failed: false, reqId: null })
     const [ cc, setCc ] = useState("+91")
     const [ phone, setPhone ] = useState("")
@@ -127,6 +127,8 @@ const OtpBox = ({ widget, onChange, canSend }) => {
     }
 
     const changeNumber = () => { setStep("idle"); setCode(""); setToken(""); state.current.reqId = null; setWait(0); say(""); }
+    /* the server refused the verification: the number has to be verified again */
+    useEffect(()=>{ if(resetSignal) changeNumber() }, [resetSignal])
     const enter = (fn) => (e) => { if (e.key === "Enter") { e.preventDefault(); fn(); } }
     const locked = step !== "idle"
 

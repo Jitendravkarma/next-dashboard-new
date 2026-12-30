@@ -1,6 +1,6 @@
 "use client"
-/* Shown after a sign in (Google or password) of an account without a mobile number: the user is signed in only
-   after the number is verified with OTP (same as the nextjs-website /verify-phone page). */
+/* Shown after a Google sign in of an account without a mobile number: the user is signed in only after the
+   number is verified with OTP (same as verify-phone.php on the PHP website). */
 import React, { useRef, useState } from "react";
 import { savePhone } from "@/shared/apis/api";
 import OtpBox, { useOtpConfig } from "./OtpBox";
@@ -9,6 +9,7 @@ const PhoneGate = ({ session, onDone, onCancel }) => {
     const config = useOtpConfig()
     const otp = useRef({ verified: false })
     const [ error, setError ] = useState("")
+    const [ otpReset, setOtpReset ] = useState(0)
     const [ loading, setLoading ] = useState(false)
 
     const handleSubmit = async (e)=>{
@@ -24,7 +25,10 @@ const PhoneGate = ({ session, onDone, onCancel }) => {
             onDone(session)
         } catch (err) {
             if(err.response?.status === 401) onCancel()
-            else setError(err.response?.data?.errors?.otp || "We could not save your number right now. Please try again.")
+            else {
+                setOtpReset((n) => n + 1) // the OTP token works once
+                setError(err.response?.data?.errors?.otp || "We could not save your number right now. Please try again.")
+            }
         } finally {
             setLoading(false)
         }
@@ -41,7 +45,7 @@ const PhoneGate = ({ session, onDone, onCancel }) => {
                     <form onSubmit={handleSubmit} className="grid gap-y-4 mt-5">
                         {
                             config?.enabled &&
-                            <OtpBox widget={config} onChange={(value)=>{ otp.current = value }} />
+                            <OtpBox widget={config} resetSignal={otpReset} onChange={(value)=>{ otp.current = value }} />
                         }
                         { error && <p className="text-red-500 text-xs text-center">{error}</p> }
                         <button type="submit"
